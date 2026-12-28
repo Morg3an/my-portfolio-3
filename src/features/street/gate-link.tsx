@@ -71,6 +71,8 @@ export function GateLink({ href, children }: { href: string; children: ReactNode
   useEffect(() => {
     // Set below. Only the way back has it, so other visits start at the top.
     if ((history.state as { gate?: string } | null)?.gate !== href) return;
+    // Used once, or a reload would jump back up to the gate.
+    history.replaceState({ ...history.state, gate: undefined }, '');
     const link = ref.current;
     const street = link?.closest('[data-street]');
     link?.focus();
@@ -85,12 +87,16 @@ export function GateLink({ href, children }: { href: string; children: ReactNode
       className={gate}
       // Next.js calls this for plain clicks only: Ctrl, Cmd, Shift and middle clicks open a tab as usual.
       onNavigate={(event) => {
-        history.replaceState({ ...history.state, gate: href }, '');
         const link = ref.current;
         const street = link?.closest('[data-street]');
+        // Already walking through a gate. A second click changes nothing.
+        if (street?.querySelector('[data-open]')) {
+          event.preventDefault();
+          return;
+        }
+        history.replaceState({ ...history.state, gate: href }, '');
         if (!link || !street || matchMedia(still).matches) return;
         event.preventDefault();
-        if (link.dataset.open === '') return;
         walkIn(link, street);
         setTimeout(() => {
           // The visitor has gone somewhere else in the meantime.
