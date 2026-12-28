@@ -68,7 +68,7 @@ export function GateDrawing({ slug }: { slug: Slug }) {
   );
 }
 
-const views = { left: '0 0 150 384', right: '150 0 150 384', both: '0 0 300 384' };
+const views = { left: '0 0 150 384', right: '150 0 150 384' };
 
 /** Fills the box it stands in, and is cut off where that has another shape. */
 export function Leaves({ slug, show, className }: { slug: Slug; show: keyof typeof views; className?: string }) {
