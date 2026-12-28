@@ -42,6 +42,9 @@ Who decided: **M** is Morgan. **P** was proposed while writing these docs and st
 | 34 | 2026-12-28 | The contact form's words, in `copy/home.md` | The copy had none | M |
 | 35 | 2026-12-28 | Unsafe HTML is allowed for the structured data block, besides the theme script | React has no safe way to write it. Fixed text from our own files, with every `<` escaped and a test | M |
 | 36 | 2026-12-28 | Scripts keep `'unsafe-inline'` instead of hashes | See `security.md` | P |
+| 37 | 2026-12-28 | Walking through a gate takes about 1 second, not 600 ms | Closer to the video, without its 2 seconds for every project | M |
+| 38 | 2026-12-28 | At night the gates open at the contact section, and the form stays | The video's ending, without losing the headline or the form | M |
+| 39 | 2026-12-28 | No animation library, and Next.js stays | The video is HTML, CSS and SVG too, so a library adds weight and no likeness | M |
 
 ## Open
 

@@ -23,5 +23,6 @@ One file per task, one task per session. The status lives in the task file.
 | [015](015-figures.md) | Two figures that explain themselves | 006 |
 | [016](016-sharing.md) | Sharing and search | 009 |
 | [017](017-launch.md) | Checks and launch | every other task |
+| [018](018-match-the-video.md) | Closer to the video | 010, 011, 012, 015 |
 
 New task: copy `TEMPLATE.md`. One goal, one session, a 15-minute review, and points that can be checked by running or looking at something.

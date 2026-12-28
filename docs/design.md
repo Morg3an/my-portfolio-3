@@ -55,11 +55,14 @@ Sizes: body 18 px, lead 22 px, headline `clamp(2.25rem, 5vw, 5.25rem)`, page tit
 | Moment | What moves | Time |
 |---|---|---|
 | Pointing at a gate, or focusing it | Leaves crack open to about 24°, light shows behind | 200 ms |
-| Opening a gate | Leaves swing to about 110° while the view moves in, then the page | 600 ms at most |
+| Opening a gate | Leaves swing to about 110° while the view moves in, then the page dissolves in through the doorway | About 1 second in all |
+| Going back to the street | The view moves out of the gate while its leaves close | 700 ms |
+| Reaching the contact section at night | The five gates open to 38°, one after another | 1 s each, 220 ms apart |
+| A figure on a case study | Plays once: two requests at a gate, or a bar that grows while its number counts up | 5 s, 1.2 s |
 | Clicking the headlight | See below | 500 ms |
 | Day to night | Colours fade, lamps come on | 600 ms |
 
-Animate only `transform` and `opacity`. Nothing else on the site moves by itself: no fade-ins on scroll and no floating shapes.
+Animate only `transform`, `translate` and `opacity`, apart from the counting number. Nothing else on the site moves by itself: no fade-ins on scroll and no floating shapes.
 
 **Reduced motion:** no swinging, zooming or driving. States change at once. Gates still show that they are focused, with the outline and the light behind them.
 
@@ -71,7 +74,7 @@ First visit to `/` only. Play the first 9 seconds of the prototype to see it.
 |---|---|
 | 0 s | Nairobi at blue hour. The skyline, the expressway, Garden City with its solar parking roof, acacias, light scratches of green savannah grass |
 | 0 s | The first sentence is there before the scene has loaded. `Sound off` and `Skip` come with the scene |
-| 0.5 to 4 s | The 17B drives in from the left and stops in the middle. Three or so small cars cross the expressway |
+| 0.5 to 4 s | The 17B drives in from the left and stops in the middle. It shakes a little while it drives. Nine small cars cross the expressway, in both directions |
 | 2.5 s | Second sentence appears |
 | 5.6 s | The headlight flashes twice, waits, and repeats. The hint appears beside it |
 | Click | 0 to 250 ms: night fades to day. 0 to 420 ms: the view zooms in on the headlight. 240 to 480 ms: the street fades in and settles from 90% to full size |

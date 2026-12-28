@@ -90,7 +90,9 @@ The deciding rules are pure functions with unit tests. The inline script calls t
 
 Every gate is a normal link to its page. With JavaScript and motion allowed, a click plays the swing and then navigates. Next.js fetches the page early, so the swing rarely waits on the network. If it does, the view keeps drifting forward. Clicks with Ctrl, Cmd, Shift or the middle button are left alone.
 
-The move uses the Web Animations API. View Transitions animate a flat picture of the page, so they can't swing the leaves in 3D. The day and night fade does use them, and a browser without them changes at once.
+The move uses the Web Animations API, because View Transitions animate a flat picture of the page and can't swing the leaves in 3D. They only do the last step, the dissolve into the page, through React's `<ViewTransition>` and the `walk` type, so other links still change the page at once. The day and night fade uses them too. A browser without them changes at once.
+
+Two style files may load in either order: the dev server and the production build differ. A style that changes something it got from `shared.css.ts` doubles its selector, `'&&'`, so the order can't decide.
 
 The gate is remembered in the browser's history entry, so Back returns to it.
 
