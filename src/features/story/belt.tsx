@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { still } from '@/ui/motion';
 import { belt, pause } from './story.css';
 
@@ -8,6 +8,17 @@ import { belt, pause } from './story.css';
 const SPEED = 40;
 /** How long the row rests after the visitor lets go. */
 const REST = 3000;
+
+/** The mouse pulls the row along by its pictures. The words stay free to be selected, and fingers already scroll. */
+function grab({ target, currentTarget: row, pointerType, button, pointerId, clientX }: PointerEvent<HTMLDivElement>) {
+  const picture = (target as Element).closest<HTMLElement | SVGElement>('svg, img');
+  if (!picture || pointerType !== 'mouse' || button !== 0) return;
+  const start = row.scrollLeft + clientX;
+  // Keeps following the mouse when it leaves the picture.
+  picture.setPointerCapture(pointerId);
+  picture.onpointermove = (move) => { row.scrollLeft = start - move.clientX; };
+  picture.onlostpointercapture = () => { picture.onpointermove = null; };
+}
 
 /** On wide screens, a row that drifts from end to end and back. The browser's own scrolling moves it by hand. */
 export function Belt({ words, children }: { words: { pause: string; play: string }; children: ReactNode }) {
@@ -46,7 +57,7 @@ export function Belt({ words, children }: { words: { pause: string; play: string
 
   return (
     <>
-      <div ref={ref} className={belt} role="region" aria-label="My story, in order" tabIndex={0}>{children}</div>
+      <div ref={ref} className={belt} role="region" aria-label="My story, in order" tabIndex={0} onPointerDown={grab}>{children}</div>
       <button type="button" className={pause} onClick={() => { setPlaying(!playing); }}>{playing ? words.pause : words.play}</button>
     </>
   );

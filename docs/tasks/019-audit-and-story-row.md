@@ -12,7 +12,7 @@ The nine findings of the audit are fixed, and the story row moves by itself with
 
 - The nine fixes: scrolling when scripts are blocked, the count that screen readers heard, two test numbers, the Isles of N words, a live build that stops when a setting is missing, rule 6, and three things removed
 - The story row drifts to the end and back. It rests under the mouse or keyboard, and for 3 seconds after it was used. A button stops it for good
-- A red slider under the row. The mouse wheel scrolls the page
+- A red slider under the row, and the mouse can pull the row by its pictures. The words can still be selected. The mouse wheel scrolls the page
 
 ## Accepted when
 

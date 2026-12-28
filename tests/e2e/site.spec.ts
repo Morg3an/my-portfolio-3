@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { requests, torUsers } from '../../src/content/figures';
 import { projects } from '../../src/content/projects';
 import { story } from '../../src/content/story';
@@ -261,6 +261,35 @@ test('the story drifts by itself, rests while it is used, and stops with its but
   await row.focus();
   await page.keyboard.press('ArrowRight');
   await expect.poll(left).not.toBe(paused);
+});
+
+test('the mouse pulls the story along by its pictures, and can still select its words', async ({ page }) => {
+  await page.goto('/story');
+  await page.getByRole('button', { name: story.row.pause }).click();
+  const row = page.getByRole('region', { name: 'My story, in order' });
+  const left = () => row.evaluate((element) => element.scrollLeft);
+  const pull = async (target: Locator, by: number) => {
+    const box = await target.boundingBox();
+    if (!box) throw new Error('not on the page');
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    // Off the row as well, over the menu.
+    await page.mouse.move(x + by, 10, { steps: 5 });
+    await page.mouse.up();
+    await page.mouse.move(x, 10);
+  };
+  // The button can stand below the window, and the click then scrolled down to it.
+  await page.evaluate(() => { scrollTo(0, 0); });
+  await row.evaluate((element) => { element.scrollLeft = 0; });
+  await pull(page.getByAltText('Illustrated portrait of Morgan'), -200);
+  expect(await left()).toBe(200);
+  await pull(row.locator('svg').nth(1), 100);
+  expect(await left()).toBe(100);
+
+  await pull(row.getByText('My first good phone'), -200);
+  expect(await left()).toBe(100);
+  expect(await page.evaluate(() => String(getSelection()))).not.toBe('');
 });
 
 test('the story stands still with reduced motion, and is a column on a phone', async ({ page }) => {

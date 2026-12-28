@@ -25,6 +25,11 @@ export const belt = style({
   '@supports': { 'not selector(::-webkit-scrollbar)': { scrollbarColor: `${HANDLE} ${colour.panel}` } },
 });
 
+// Without JavaScript the pictures can't be grabbed.
+const grabbable = `${wide} and (scripting: enabled)`;
+globalStyle(`${belt} :is(svg, img)`, { '@media': { [grabbable]: { cursor: 'grab', userSelect: 'none' } } });
+globalStyle(`${belt} :is(svg, img):active`, { '@media': { [grabbable]: { cursor: 'grabbing' } } });
+
 // Only where the row moves by itself.
 export const pause = style([quietButton, {
   justifySelf: 'start',

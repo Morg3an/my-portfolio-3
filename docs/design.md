@@ -105,7 +105,7 @@ Rules:
 
 - White page, a strip of the opened gate down the left side on wide screens, title, one-sentence lead, facts at the side, then the four parts.
 - On a phone, the gate strip becomes a band across the top.
-- The story page is a row of drawings standing on a line of red soil. On wide screens it drifts sideways, with a red slider under it and a pause button. The mouse wheel scrolls the page, never the row. On a phone it is a normal column. The portrait stands in its own gate at the start.
+- The story page is a row of drawings standing on a line of red soil. On wide screens it drifts sideways, with a red slider under it and a pause button. The mouse can also pull it along by its pictures. The mouse wheel scrolls the page, never the row. On a phone it is a normal column. The portrait stands in its own gate at the start.
 
 ## Accessibility floor
 

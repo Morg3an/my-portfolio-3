@@ -14,7 +14,7 @@ export function Story() {
       <Belt words={story.row}>
         <div className={css.gate}>
           <p className={css.gateSign}>{portrait.sign}</p>
-          <Image src="/portrait.jpg" alt={portrait.alt} width={800} height={950} sizes="20rem" preload className={css.portrait} />
+          <Image src="/portrait.jpg" alt={portrait.alt} width={800} height={950} sizes="20rem" preload draggable={false} className={css.portrait} />
           <div className={css.soil} />
         </div>
         <ol className={css.chapters}>
