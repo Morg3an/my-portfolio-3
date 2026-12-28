@@ -27,8 +27,5 @@ The nine findings of the audit are fixed, and the story row moves by itself with
 - soloist-hub: all its Go tests were run. 99 pass, so the site says 99.
 - Isles of N: 400 tests pass. The site is online, but its islands say "no lessons yet" or "locked". The audit was wrong to call that a version to play.
 - The slider is the browser's own scroll bar. Firefox may hide it until the row is moved, depending on the computer's settings.
-- Checked in Chromium only. Not checked: Firefox, Safari, a real screen reader, a tablet.
-
-## Found along the way
-
-- The axe test for `/work/soloist-hub` sometimes fails, because it can run while the labels of the figure are still fading in. It should wait for the figure to finish first.
+- Six more findings were fixed after two later audits: the unsteady axe test, a story row that worked while it couldn't move, words lost while the form was sending, Back going to the wrong gate after two quick clicks, a reload that jumped up to the gate, and a form that sent only spaces.
+- Not checked: Safari, a real screen reader, a tablet, a real phone.

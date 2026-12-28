@@ -27,7 +27,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 - Web3Forms, called from the browser. Its access key is made to be public, but keep it in `NEXT_PUBLIC_WEB3FORMS_KEY` so it can be changed. List it in `.env.example`.
 - A plain email link is always there, and works when the form doesn't.
 - The hidden spam box must really be sent. In version 2 it never was.
-- Time out after 10 seconds. Keep what the visitor typed if sending fails. Announce the result to screen readers. Never show technical errors.
+- Time out after 10 seconds. Keep what the visitor typed if sending fails, and lock the boxes while it sends, so no words are lost. Refuse a name or message of only spaces. Announce the result to screen readers. Never show technical errors.
 
 ## Dependencies
 

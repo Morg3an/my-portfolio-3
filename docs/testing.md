@@ -21,14 +21,14 @@ Small on purpose. Test what can break without anyone noticing.
 - Every page loads with no console errors, sends the exact headers, and passes axe in both themes.
 - From the home page, each gate opens the right page: by mouse, by keyboard, and with JavaScript off.
 - The opening plays once, can be skipped with the button and with Escape, never plays on another page, and stands still with reduced motion.
-- Back returns to the same gate.
+- Back returns to the same gate, a second click during the walk changes nothing, and a reload stays where the visitor is.
 - The street still comes when the opening's files can't be loaded.
-- The contact form really sends its spam box, keeps the text when sending fails or is slow, and announces the result. The tests answer the request themselves and never send a real message.
+- The contact form really sends its spam box, keeps the text when sending fails or is slow, takes no new words while it sends, refuses only spaces, and announces the result. The tests answer the request themselves and never send a real message.
 - Both figures work by keyboard, with reduced motion and with JavaScript off.
 - Every page has its own title, description, address and share picture.
 - No request goes to another site.
 - The home page doesn't jump on a phone while it loads.
-- The story row drifts, rests while it is used, stops with its button, can be pulled by its pictures, and never takes the mouse wheel.
+- The story row drifts, rests while it is used, stops with its button, can be pulled by its pictures, never takes the mouse wheel, and asks for no frames when it can't move or be seen.
 - The summary prints on one A4 page.
 - The home page works at 320 px wide with no sideways scrolling of the whole page.
 
