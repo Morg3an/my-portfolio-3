@@ -8,7 +8,6 @@ export interface Project {
   name: string;
   /** The short name above the gate. */
   sign: string;
-  status: 'released' | 'findings-published' | 'being-built' | 'prototype';
   /** Under the gate. */
   statusShort: string;
   /** On the case study. */

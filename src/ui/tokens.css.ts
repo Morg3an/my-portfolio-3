@@ -17,7 +17,6 @@ export const font = {
 
 // In rem, so text follows the size a visitor sets in their browser.
 export const size = {
-  small: '1rem',
   body: '1.125rem',
   lead: '1.375rem',
   heading: '1.625rem',

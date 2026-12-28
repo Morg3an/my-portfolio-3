@@ -51,7 +51,6 @@ interface Project {
   slug: 'soloist-hub' | 'censorship-monitor' | 'isles-of-n' | 'localdoor' | 'ticket-exchange';
   name: string;
   sign: string;            // the short name above the gate
-  status: 'released' | 'findings-published' | 'being-built' | 'prototype';
   statusShort: string;     // under the gate: "Released"
   statusText: string;      // on the case study: "Released, v1.1.0"
   builtWith: string[];
