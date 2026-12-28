@@ -19,6 +19,19 @@ test('the menu marks the current page', async ({ page }) => {
   await expect(work).not.toHaveAttribute('aria-current');
 });
 
+test('nothing jumps on a phone while the page loads', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: /^Nairobi \d/ })).toBeVisible();
+  const shift = await page.evaluate(() => new Promise<number>((resolve) => {
+    new PerformanceObserver((list) => {
+      resolve(list.getEntries().reduce((sum, entry) => sum + (entry as PerformanceEntry & { value: number }).value, 0));
+    }).observe({ type: 'layout-shift', buffered: true });
+    setTimeout(() => { resolve(0); }, 1000);
+  }));
+  expect(shift).toBeLessThan(0.1);
+});
+
 test.describe('theme', () => {
   // Noon on the computer, 23:00 in Nairobi.
   test.use({ timezoneId: 'America/Los_Angeles' });

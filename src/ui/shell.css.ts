@@ -28,7 +28,7 @@ const bar = style({
 export const header = style([bar, { justifyContent: 'space-between' }]);
 export const footer = style([bar, { borderTop: `2px solid ${colour.line}` }]);
 
-export const main = style({ flex: 1, ':focus': { outline: 'none' } });
+export const main = style({ flex: 1, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', ':focus': { outline: 'none' } });
 
 export const link = style({
   display: 'inline-flex',
@@ -44,6 +44,8 @@ export const name = style([link, sign, { fontSize: size.body }]);
 export const menu = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: space.m });
 
 export const themeButton = style({
+  // Room for the time, which JavaScript adds later. Without it the menu wraps and the page jumps.
+  minWidth: '9.5rem',
   minHeight: 44,
   padding: `0 ${space.s}`,
   background: 'transparent',

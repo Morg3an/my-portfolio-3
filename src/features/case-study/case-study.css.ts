@@ -6,7 +6,6 @@ import { space, wide } from '@/ui/tokens.css';
 export const layout = style({
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr)',
-  minHeight: '100%',
   '@media': { [wide]: { gridTemplateColumns: '10vw minmax(0, 1fr)' } },
 });
 
