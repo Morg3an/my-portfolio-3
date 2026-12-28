@@ -102,8 +102,9 @@ test('Back from a project returns to the same gate', async ({ page }) => {
   // Only the way back goes to the gate. A reload stays where the visitor is.
   await page.evaluate(() => { scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }); });
   const bottom = await page.evaluate(() => scrollY);
-  await page.reload();
-  await expect.poll(() => page.evaluate(() => scrollY)).toBe(bottom);
+  await page.reload({ waitUntil: 'networkidle' });
+  // Not to the pixel: until the fonts load, the page can be a few lines shorter or taller.
+  await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - bottom)).toBeLessThan(60);
   await expect(gate).not.toBeFocused();
 });
 
