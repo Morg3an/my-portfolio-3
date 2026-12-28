@@ -63,7 +63,6 @@ interface Project {
   checks: { text: string; href?: string; rest?: string }[];   // rest follows the link
   unfinished: { heading: 'Not solved' | 'Not finished'; text: string };
   note?: string;           // small print, such as "not made by Spotify"
-  copyStatus: 'draft' | 'approved';   // only Morgan writes 'approved'
 }
 ```
 

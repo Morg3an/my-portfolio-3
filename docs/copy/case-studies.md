@@ -24,7 +24,7 @@ Every page has the same four parts: the problem, what I decided, what you can ch
 **What you can check**
 - [The threat model](https://github.com/Morg3an/soloist-hub/blob/main/docs/security.md)
 - [Two signed releases](https://github.com/Morg3an/soloist-hub/releases), with an installer and a container image
-- 109 Go tests
+- 99 Go tests
 
 **Not solved.** A web page open on the same computer can still reach Soloist directly. I can't fix that from outside, so the threat model says so.
 
@@ -80,9 +80,10 @@ In the figure: the title `Tor users on 29 October 2026, compared with the level 
 **What you can check**
 - [How learners' code is kept in its sandbox](https://github.com/Morg3an/isles-of-n/blob/main/docs/security.md)
 - [The roadmap](https://github.com/Morg3an/isles-of-n/blob/main/docs/roadmap.md)
-- 170 tests
+- [The map, online](https://isles-of-n.vercel.app/map)
+- 400 tests
 
-**Not finished.** The map is there and the first lessons are drafts. There is no public version to play yet.
+**Not finished.** You can look at the map online, but the first lessons are drafts, so there is nothing to play yet.
 
 ---
 

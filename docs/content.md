@@ -28,9 +28,9 @@ Languages: English and Swahili (fluent), German (beginner).
 
 | Project | Status shown | What can be claimed | Do not claim |
 |---|---|---|---|
-| soloist-hub | Released, v1.1.0 | Go and Svelte. Releases v1.0.0 and v1.1.0. 109 Go tests. Written threat model. TLS 1.3, scoped tokens, rate limits, audit log, client certificates | That it secures Soloist completely. A web page on the same computer can still reach Soloist directly |
+| soloist-hub | Released, v1.1.0 | Go and Svelte. Releases v1.0.0 and v1.1.0. 99 Go tests. Written threat model. TLS 1.3, scoped tokens, rate limits, audit log, client certificates | That it secures Soloist completely. A web page on the same computer can still reach Soloist directly |
 | Kenya censorship monitor | First findings published | 1,256,971 measurements, 51 networks, 12 August to 9 December 2026. 89 confirmed blocking measurements. 118 tests. Article on Medium, 11 December 2026 | That Kenya blocks Tor, or that an anomaly is a block |
-| Isles of N | Being built | A browser game that teaches data structures and algorithms. 170 tests. Learners' code runs in a sandbox on their own device | That it is live or has players |
+| Isles of N | Being built | A browser game that teaches data structures and algorithms. 400 tests. Learners' code runs in a sandbox on their own device. The map is online at https://isles-of-n.vercel.app/map | That it has lessons to play yet, or players |
 | localdoor | Being built | Go. Agreed spec, 23 tests, HTTP checks working | That it is released, or that WebSocket checks work |
 | Ticket exchange | Prototype | C#, .NET 8, Redis Streams, PostgreSQL, React. Three layers against double booking. "Designed for" heavy demand | Any number as achieved, 100,000 included. The repo has load-test scripts and no saved results |
 | Pizza delivery API | Earlier work | Node.js, no outside libraries. Started in 2024. In December 2026: path traversal blocked, scrypt passwords, 1 MB request cap, 20 tests | |

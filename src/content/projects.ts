@@ -28,14 +28,13 @@ export const projects: Project[] = [
         href: 'https://github.com/Morg3an/soloist-hub/releases',
         rest: ', with an installer and a container image',
       },
-      { text: '109 Go tests' },
+      { text: '99 Go tests' },
     ],
     unfinished: {
       heading: 'Not solved',
       text: "A web page open on the same computer can still reach Soloist directly. I can't fix that from outside, so the threat model says so.",
     },
     note: 'Not affiliated with or endorsed by Spotify.',
-    copyStatus: 'approved',
   },
   {
     slug: 'censorship-monitor',
@@ -70,7 +69,6 @@ export const projects: Project[] = [
       heading: 'Not finished',
       text: "The dashboard doesn't show worldwide Tor users yet, so that comparison is still done by hand. It also isn't hosted: you run it yourself.",
     },
-    copyStatus: 'approved',
   },
   {
     slug: 'isles-of-n',
@@ -93,13 +91,13 @@ export const projects: Project[] = [
     checks: [
       { text: "How learners' code is kept in its sandbox", href: 'https://github.com/Morg3an/isles-of-n/blob/main/docs/security.md' },
       { text: 'The roadmap', href: 'https://github.com/Morg3an/isles-of-n/blob/main/docs/roadmap.md' },
-      { text: '170 tests' },
+      { text: 'The map, online', href: 'https://isles-of-n.vercel.app/map' },
+      { text: '400 tests' },
     ],
     unfinished: {
       heading: 'Not finished',
-      text: 'The map is there and the first lessons are drafts. There is no public version to play yet.',
+      text: 'You can look at the map online, but the first lessons are drafts, so there is nothing to play yet.',
     },
-    copyStatus: 'approved',
   },
   {
     slug: 'localdoor',
@@ -127,7 +125,6 @@ export const projects: Project[] = [
       heading: 'Not finished',
       text: "WebSocket checks and the first release are next. For now it's Linux only.",
     },
-    copyStatus: 'approved',
   },
   {
     slug: 'ticket-exchange',
@@ -154,6 +151,5 @@ export const projects: Project[] = [
       heading: 'Not finished',
       text: "I haven't published a load-test result, so I won't quote a number. That's the next step.",
     },
-    copyStatus: 'approved',
   },
 ];

@@ -24,8 +24,6 @@ export interface Project {
   checks: { text: string; href?: string; rest?: string }[];
   unfinished: { heading: 'Not solved' | 'Not finished'; text: string };
   note?: string;
-  /** Only Morgan decides on 'approved'. */
-  copyStatus: 'draft' | 'approved';
 }
 
 export interface Job {

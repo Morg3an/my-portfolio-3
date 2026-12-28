@@ -13,7 +13,7 @@ const read = (file: string) => readFileSync(file, 'utf8').replace(/\[([^\]]+)\]\
 const docs = [...globSync('docs/copy/*.md'), 'docs/content.md'].map(read).join('\n');
 
 // Not text a visitor reads, or an address on this site.
-const CODES = ['slug', 'copyStatus', 'drawing', 'fileName', 'rest'];
+const CODES = ['slug', 'drawing', 'fileName', 'rest'];
 
 function texts(value: unknown, key = ''): string[] {
   if (typeof value === 'string') return CODES.includes(key) || value.startsWith('/') ? [] : [value];
