@@ -65,6 +65,23 @@ test('a refused, broken or lost answer keeps the text and points to the email li
   }
 });
 
+test('a name and message of only spaces are not sent', async ({ page }) => {
+  let requests = 0;
+  await page.route(SERVICE, (route) => {
+    requests += 1;
+    return route.fulfill({ json: { success: true } });
+  });
+  await fill(page);
+  await page.getByLabel(words.name).fill('  ');
+  await page.getByLabel(words.message).fill(' \n ');
+  await send(page);
+  await expect(page.getByLabel(words.name)).toBeFocused();
+  await page.getByLabel(words.name).fill(typed.name);
+  await send(page);
+  await expect(page.getByLabel(words.message)).toBeFocused();
+  expect(requests).toBe(0);
+});
+
 test('gives up after 10 seconds, and a second click meanwhile sends nothing', async ({ page }) => {
   let requests = 0;
   // Never answered.
@@ -73,8 +90,11 @@ test('gives up after 10 seconds, and a second click meanwhile sends nothing', as
   await send(page);
   await expect(page.getByRole('button', { name: words.sending })).toBeFocused();
   await page.keyboard.press('Enter');
+  // Words added now would not be in the message.
+  for (const label of [words.name, words.email, words.message]) await expect(page.getByLabel(label)).not.toBeEditable();
   await page.waitForTimeout(8000);
   await expect(page.getByRole('status')).toHaveText(words.sending);
   await saysItFailed(page);
+  await expect(page.getByLabel(words.message)).toBeEditable();
   expect(requests).toBe(1);
 });

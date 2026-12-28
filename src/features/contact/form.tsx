@@ -14,6 +14,9 @@ export function ContactForm({ accessKey }: { accessKey: string }) {
     event.preventDefault();
     if (state === 'sending') return;
     const form = event.currentTarget;
+    // The browser counts spaces as filled in. Without them it asks for the empty box itself.
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]').forEach((box) => { box.value = box.value.trim(); });
+    if (!form.reportValidity()) return;
     const body = new FormData(form);
     body.append('access_key', accessKey);
     setState('sending');
@@ -28,12 +31,14 @@ export function ContactForm({ accessKey }: { accessKey: string }) {
     }
   }
 
+  // What is typed after sending would be lost when the form empties itself.
+  const readOnly = state === 'sending';
   return (
     // method="dialog" does nothing outside a dialog, so sending before React is ready can't put the message in the address.
     <form method="dialog" className={formStyle} onSubmit={send}>
-      <label className={field}>{words.name}<input name="name" autoComplete="name" required /></label>
-      <label className={field}>{words.email}<input name="email" type="email" autoComplete="email" required /></label>
-      <label className={field}>{words.message}<textarea name="message" rows={5} required /></label>
+      <label className={field}>{words.name}<input name="name" autoComplete="name" required readOnly={readOnly} /></label>
+      <label className={field}>{words.email}<input name="email" type="email" autoComplete="email" required readOnly={readOnly} /></label>
+      <label className={field}>{words.message}<textarea name="message" rows={5} required readOnly={readOnly} /></label>
       {/* People never see this box. A program that ticks it is sending spam, and Web3Forms drops the message. */}
       <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div>
