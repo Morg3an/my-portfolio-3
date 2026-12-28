@@ -1,6 +1,6 @@
 # 016: Sharing and search
 
-**Status:** todo
+**Status:** review
 **Depends on:** 009
 **Read first:** `docs/copy/home.md`, `docs/architecture.md`
 
@@ -17,9 +17,9 @@ A link to the site looks good anywhere it is pasted.
 
 ## Accepted when
 
-- [ ] Each case study has its own title and description
-- [ ] The share picture is under 300 KB and still readable when small
-- [ ] The site address is set in one place
+- [x] Each case study has its own title and description
+- [x] The share picture is under 300 KB and still readable when small
+- [x] The site address is set in one place
 
 ## Notes
 
@@ -28,8 +28,11 @@ A link to the site looks good anywhere it is pasted.
 
 ## Handover
 
-_Filled in by the agent: what changed, how each point was checked, what was not tested._
+The address is set in `src/content/address.ts`. The share picture is a screenshot of the street, 118 KB. Structured data comes from `src/content/person.ts`, with a test for the escaping.
+
+- **Titles, descriptions, addresses, picture:** browser test.
+- **Not tested:** how a link looks in WhatsApp, LinkedIn and X. That needs the real address.
 
 ## Found along the way
 
-_Other work noticed but not done._
+- Rule 6 in `AGENTS.md` still names only the theme script as an exception. Morgan allowed this one too, see decision 35.

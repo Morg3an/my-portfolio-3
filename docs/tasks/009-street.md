@@ -1,6 +1,6 @@
 # 009: The street
 
-**Status:** todo
+**Status:** review
 **Depends on:** 008
 **Read first:** `docs/design.md`, `docs/architecture.md`
 
@@ -16,11 +16,11 @@ The home page becomes the street from the video.
 
 ## Accepted when
 
-- [ ] Matches the stills `04` and `09` at 1920 and 390 px, and looks right at 768 and 1280 px
-- [ ] The headline passes 4.5:1 over the darkest part of the skyline
-- [ ] The tops of KICC, Britam Tower and Times Tower are visible at 1280 px and up
-- [ ] The page itself never scrolls sideways
-- [ ] Home stays under 300 KB
+- [x] Matches the stills `04` and `09` at 1920 and 390 px, and looks right at 768 and 1280 px
+- [x] The headline passes 4.5:1 over the darkest part of the skyline
+- [x] The tops of KICC, Britam Tower and Times Tower are visible at 1280 px and up
+- [x] The page itself never scrolls sideways
+- [x] Home stays under 300 KB
 
 ## Notes
 
@@ -29,8 +29,13 @@ The home page becomes the street from the video.
 
 ## Handover
 
-_Filled in by the agent: what changed, how each point was checked, what was not tested._
+The street is in `src/features/street/`. Every size in it is a share of the window's width, so it keeps its proportions.
+
+- **Look:** compared with stills 04 and 09 at 1920 and 390 px, and looked at 768 and 1280 px.
+- **Sideways scrolling and jumping:** browser tests.
+- **Weight:** a return visit to home is 254 KB. The limit is 300 KB.
+- **Not tested:** real phones.
 
 ## Found along the way
 
-_Other work noticed but not done._
+- The skylines are CSS backgrounds instead of `<img>`, so that only the current theme's file loads. `architecture.md` says so now.

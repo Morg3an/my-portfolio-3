@@ -1,6 +1,6 @@
 # 010: Walking through a gate
 
-**Status:** todo
+**Status:** review
 **Depends on:** 009
 **Read first:** `docs/design.md`, `docs/architecture.md`
 
@@ -16,10 +16,10 @@ Clicking a gate feels like walking in, and never gets in the way.
 
 ## Accepted when
 
-- [ ] Ctrl, Cmd, Shift and middle clicks open a new tab as usual
-- [ ] With reduced motion the page changes at once
-- [ ] If the page is slow to load, the visitor still sees something move forward, and never a blank screen
-- [ ] The back button works, also after a reload
+- [x] Ctrl, Cmd, Shift and middle clicks open a new tab as usual
+- [x] With reduced motion the page changes at once
+- [x] If the page is slow to load, the visitor still sees something move forward, and never a blank screen
+- [x] The back button works, also after a reload
 
 ## Notes
 
@@ -28,8 +28,13 @@ Clicking a gate feels like walking in, and never gets in the way.
 
 ## Handover
 
-_Filled in by the agent: what changed, how each point was checked, what was not tested._
+The walk is in `src/features/street/gate-link.tsx`. The leaves swing for 450 ms while the view moves in, then the page changes. View Transitions were not used: they animate a flat picture of the page, so the leaves couldn't swing.
+
+- **New tabs:** Ctrl, Shift and middle click tried in Chromium. Cmd was not, because it needs a Mac.
+- **Slow page:** held back for 3.5 seconds. The view keeps drifting forward and the screen is never blank.
+- **Back, also after a reload:** returns to the same gate. The first has a browser test, the second was tried by script.
+- **Reduced motion:** browser test.
 
 ## Found along the way
 
-_Other work noticed but not done._
+- Nothing.

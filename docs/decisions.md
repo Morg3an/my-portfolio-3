@@ -38,6 +38,10 @@ Who decided: **M** is Morgan. **P** was proposed while writing these docs and st
 | 30 | 2026-12-28 | Code is MIT. Text, portrait and drawings are all rights reserved | People may learn from the code, not wear his face | P |
 | 31 | 2026-12-28 | Isles of N and localdoor are "Being built" everywhere | The docs said both "Being built" and "In progress" | M |
 | 32 | 2026-12-28 | The summary page says what he did in each job, not only the role | A recruiter shouldn't need the CV for that. It still fits one A4 page | M |
+| 33 | 2026-12-28 | The opening always ends in the morning, at any hour | The click brings the morning. Following Nairobi time stays for after launch, see 23 | M |
+| 34 | 2026-12-28 | The contact form's words, in `copy/home.md` | The copy had none | M |
+| 35 | 2026-12-28 | Unsafe HTML is allowed for the structured data block, besides the theme script | React has no safe way to write it. Fixed text from our own files, with every `<` escaped and a test | M |
+| 36 | 2026-12-28 | Scripts keep `'unsafe-inline'` instead of hashes | See `security.md` | P |
 
 ## Open
 

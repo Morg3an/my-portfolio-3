@@ -2,7 +2,7 @@
 
 The portfolio of Keath Morgan Mulweye, a full-stack developer in Nairobi: a street of painted steel gates, one per project.
 
-**Status:** every page exists. The street, the opening and the contact form come next: see the [roadmap](docs/roadmap.md).
+**Status:** built, and being checked for launch: see [task 017](docs/tasks/017-launch.md).
 
 ## Run it
 

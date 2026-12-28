@@ -34,10 +34,10 @@ Isles of N already has working copies of `next.config.ts`, `security-headers.ts`
 src/
   app/          /, /work, /work/[slug], /story, /summary, /writing, not-found, sitemap, robots
   features/     street, opening, case-study, story, summary, contact
-  ui/           layout, menu, footer, buttons, tokens.css.ts, fonts.ts, theme
+  ui/           menu, footer, tokens.css.ts, fonts, theme, first-visit rule
   content/      types.ts, site.ts, projects.ts, experience.ts, certificates.ts, story.ts
   drawings/     gates, matatu, story pictures
-public/         CV, portrait, skyline SVGs, share image
+public/         CV, portrait, skyline and vine SVGs
 ```
 
 `features` never import each other. `content` imports nothing but its own types.
@@ -70,9 +70,10 @@ interface Project {
 ## Drawings
 
 - **Gates, matatu and story pictures** are small. Make them React components, so they can move and take colours from the tokens.
-- **Skylines** have about 600 to 830 shapes each. Keep them out of the page's HTML: serve them as files from `public/` in an `<img alt="">`, about 4 to 7 KB each once compressed. An SVG in an `<img>` can't use the page's fonts, so the Garden City sign goes on top as HTML, or as drawn letter shapes.
+- **Skylines** have about 600 to 830 shapes each. Keep them out of the page's HTML: they are files in `public/`, about 4 to 7 KB each once compressed, shown as CSS backgrounds so that only the current theme's file loads. A picture like that can't use the page's fonts, so the Garden City sign goes on top as HTML.
 - **The vine** is about 7 KB compressed. Also a file.
-- Load the opening's pictures only when the opening will play.
+- The opening's code and pictures load only when it plays. Its first sentence is already in the page, so a first visitor never waits at an empty sky.
+- **The share picture**, `src/app/opengraph-image.png`, is a screenshot of the street by day, 1200 by 630. Take a new one when the street changes.
 
 ## Theme and first visit
 
@@ -81,13 +82,21 @@ Both must be decided before the first paint, or the page flashes. One small inli
 - `data-theme="day"` or `"night"`: a saved choice, or else the time in Nairobi (`Intl.DateTimeFormat` with `Africa/Nairobi`)
 - `data-opening="play"`: only on `/`, with no `#`, when `opening-seen` is not saved
 
-This is the one place where `dangerouslySetInnerHTML` is allowed. It is a fixed string that never contains anything from outside. Every storage read is wrapped, because storage can be blocked. If it is, use Nairobi time and don't play the opening.
+`dangerouslySetInnerHTML` is allowed here and for the structured data in `src/app/person-data.tsx`, nowhere else. Both are built from our own files and never contain anything from outside, and the structured data has every `<` escaped. Every storage read is wrapped, because storage can be blocked. If it is, use Nairobi time and don't play the opening.
 
 The deciding rules are pure functions with unit tests. The inline script calls the same logic.
 
 ## Opening a gate
 
-Every gate is a normal link to its page. With JavaScript and motion allowed, a click plays the swing and then navigates. The page is prefetched when someone points at the gate, so the swing never waits on the network. Clicks with Ctrl, Cmd, Shift or the middle button are left alone.
+Every gate is a normal link to its page. With JavaScript and motion allowed, a click plays the swing and then navigates. Next.js fetches the page early, so the swing rarely waits on the network. If it does, the view keeps drifting forward. Clicks with Ctrl, Cmd, Shift or the middle button are left alone.
+
+The move uses the Web Animations API. View Transitions animate a flat picture of the page, so they can't swing the leaves in 3D. The day and night fade does use them, and a browser without them changes at once.
+
+The gate is remembered in the browser's history entry, so Back returns to it.
+
+## The site's address
+
+Set in one place, `src/content/address.ts`, from the main address Vercel gives to every build. Links for sharing, the sitemap and the structured data all use it.
 
 ## Performance
 

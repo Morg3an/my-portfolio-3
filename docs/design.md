@@ -24,9 +24,9 @@ The agreed look is in `_reference/`: the video, the prototype and the stills. Th
 | localdoor | `#9A6400` | `#FFDF94` | white, 5.0:1 |
 | Ticket exchange | `#2E7541` | `#A5DBB0` | white, 5.6:1 |
 
-The video paints localdoor `#B77A06`. White on that is only 3.6:1, so use `#9A6400` behind small text. Large gate surfaces may keep the lighter steel.
+The video paints localdoor `#B77A06`. White on that is only 3.6:1, so use `#9A6400` behind small text. The gate's leaves keep the lighter steel, and the sign behind the lettering uses the darker one.
 
-Checked pairs: ink on the page 15.8:1, ink on the sky 14.2:1, ink on the darkest pale tower 8.8:1, white on the ground 5.7:1, cream on the night sky 9.7:1. Any new pair needs 4.5:1, or 3:1 for text of 24 px and up.
+Checked pairs: ink on the page 15.8:1, ink on the sky 14.2:1, ink on the darkest pale tower 8.8:1, white on the ground 5.7:1, cream on the night sky 9.7:1. The smaller colours, such as the coping, the posts and the light behind a gate, are in `src/ui/palette.ts`. Any new pair needs 4.5:1, or 3:1 for text of 24 px and up.
 
 Each project's colour is reused on its own page and nowhere else.
 
@@ -70,7 +70,7 @@ First visit to `/` only. Play the first 9 seconds of the prototype to see it.
 | Time | What happens |
 |---|---|
 | 0 s | Nairobi at blue hour. The skyline, the expressway, Garden City with its solar parking roof, acacias, light scratches of green savannah grass |
-| 0.2 s | First sentence appears. `Sound off` and `Skip` are visible from the start |
+| 0 s | The first sentence is there before the scene has loaded. `Sound off` and `Skip` come with the scene |
 | 0.5 to 4 s | The 17B drives in from the left and stops in the middle. Three or so small cars cross the expressway |
 | 2.5 s | Second sentence appears |
 | 5.6 s | The headlight flashes twice, waits, and repeats. The hint appears beside it |
@@ -85,6 +85,7 @@ Rules:
 - With reduced motion: a still picture, the full text, the headlight glowing steadily, and an instant change on click.
 - **Never flash more than three times in any second.** Two soft pulses of the lamp and its glow are fine. The whole screen never flashes.
 - Sound is off until someone turns it on, on every visit.
+- It always ends in the morning, also at night and also with `Skip` or Escape. That is not saved as a choice, so a reload follows Nairobi time again.
 
 **The hoot:** two notes together, 415 Hz and 523 Hz, for 200 ms, twice, 150 ms apart, at low volume. Make it with the Web Audio API, so there is no sound file. `_reference/drawings/hoot.wav` is how it should sound.
 

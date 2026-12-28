@@ -1,6 +1,6 @@
 # 014: The contact form
 
-**Status:** todo
+**Status:** review
 **Depends on:** 007
 **Read first:** `docs/security.md`, `docs/copy/home.md`
 
@@ -15,11 +15,11 @@ People can write to Morgan without opening their mail app.
 
 ## Accepted when
 
-- [ ] The spam box is really sent, checked by a test that reads the request
-- [ ] A failed or slow send keeps what was typed and points to the email link
-- [ ] Results are announced to screen readers
-- [ ] Without a key, the form isn't shown and the email link is
-- [ ] The security header gains `https://api.web3forms.com` and nothing else
+- [x] The spam box is really sent, checked by a test that reads the request
+- [x] A failed or slow send keeps what was typed and points to the email link
+- [x] Results are announced to screen readers
+- [x] Without a key, the form isn't shown and the email link is
+- [x] The security header gains `https://api.web3forms.com` and nothing else
 
 ## Notes
 
@@ -28,8 +28,12 @@ People can write to Morgan without opening their mail app.
 
 ## Handover
 
-_Filled in by the agent: what changed, how each point was checked, what was not tested._
+The form is in `src/features/contact/form.tsx`. It appears only when `NEXT_PUBLIC_WEB3FORMS_KEY` is set, and `bun run test:e2e` builds with a made-up key.
+
+- **Spam box, failure, slowness, results, headers:** browser tests that answer the request themselves.
+- **No key:** built without one. The form is gone and the email link is there.
+- **Not tested:** a real message. Send one after the key is set.
 
 ## Found along the way
 
-_Other work noticed but not done._
+- The copy had no words for the form. Morgan approved the ones in `copy/home.md`.

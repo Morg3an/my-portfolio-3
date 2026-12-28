@@ -1,6 +1,6 @@
 # 008: One gate
 
-**Status:** todo
+**Status:** review
 **Depends on:** 007
 **Read first:** `docs/design.md`, `docs/architecture.md`
 
@@ -17,10 +17,10 @@ A gate that looks welded and painted, and reacts when someone reaches for it.
 
 ## Accepted when
 
-- [ ] Next to the still `04-street-hover.jpg`, it is hard to tell them apart
-- [ ] The whole gate is one link, named after the project and its status
-- [ ] It works with JavaScript off
-- [ ] White lettering on localdoor passes 4.5:1
+- [x] Next to the still `04-street-hover.jpg`, it is hard to tell them apart
+- [x] The whole gate is one link, named after the project and its status
+- [x] It works with JavaScript off
+- [x] White lettering on localdoor passes 4.5:1
 
 ## Notes
 
@@ -29,8 +29,13 @@ A gate that looks welded and painted, and reacts when someone reaches for it.
 
 ## Handover
 
-_Filled in by the agent: what changed, how each point was checked, what was not tested._
+The gate is in `src/features/street/gate.tsx` and `gate.css.ts`, and the five drawings are in `src/drawings/gates.tsx`. Opening and closing is only CSS. The case study pages use the same drawing for their strip.
+
+- **Look:** compared with still 04 by eye.
+- **Link and JavaScript off:** browser tests.
+- **Contrast:** unit test in `palette.test.ts`.
+- **Not tested:** Firefox and Safari, which draw 3D in their own way.
 
 ## Found along the way
 
-_Other work noticed but not done._
+- The leaves of localdoor use the lighter steel from the video. The sign uses the darker one.

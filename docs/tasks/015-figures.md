@@ -1,6 +1,6 @@
 # 015: Two figures that explain themselves
 
-**Status:** todo
+**Status:** review
 **Depends on:** 006
 **Read first:** `docs/copy/case-studies.md`, `docs/design.md`
 
@@ -15,9 +15,9 @@ Two case studies let the visitor find the answer.
 
 ## Accepted when
 
-- [ ] Both make sense with reduced motion, by keyboard, and to a screen reader
-- [ ] Both match the stills `05` and `06`
-- [ ] The chart starts at zero, and its title says what is measured
+- [x] Both make sense with reduced motion, by keyboard, and to a screen reader
+- [x] Both match the stills `05` and `06`
+- [x] The chart starts at zero, and its title says what is measured
 
 ## Notes
 
@@ -26,8 +26,12 @@ Two case studies let the visitor find the answer.
 
 ## Handover
 
-_Filled in by the agent: what changed, how each point was checked, what was not tested._
+The numbers and words are in `src/content/figures.ts`, and the figures are in `src/features/case-study/`. The bars start at zero and stand at 19 to 21.
+
+- **Reduced motion, keyboard, JavaScript off:** browser tests.
+- **Look:** compared with stills 05 and 06, at 1280 and 390 px, by day and by night.
+- **Not tested:** a real screen reader.
 
 ## Found along the way
 
-_Other work noticed but not done._
+- The words inside the figures came from the stills and were not in `copy/`. They are in `copy/case-studies.md` now, for Morgan to read.

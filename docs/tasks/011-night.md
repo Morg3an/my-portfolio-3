@@ -1,6 +1,6 @@
 # 011: Night on the street
 
-**Status:** todo
+**Status:** review
 **Depends on:** 009
 **Read first:** `docs/design.md`
 
@@ -15,9 +15,9 @@ After dark in Nairobi, the lamps come on.
 
 ## Accepted when
 
-- [ ] Matches the still `10-night-contact.jpg`
-- [ ] Status text on the ground stays readable
-- [ ] The page opens in the right state, with no flash
+- [x] Matches the still `10-night-contact.jpg`
+- [x] Status text on the ground stays readable
+- [x] The page opens in the right state, with no flash
 
 ## Notes
 
@@ -25,8 +25,12 @@ After dark in Nairobi, the lamps come on.
 
 ## Handover
 
-_Filled in by the agent: what changed, how each point was checked, what was not tested._
+Lamps and light are in `gate.css.ts`, and the fade is in `theme-button.tsx`. The fade uses the browser's View Transitions. A browser without them changes at once.
+
+- **Look:** compared with still 10 by eye.
+- **Contrast:** unit test.
+- **No flash:** browser test.
 
 ## Found along the way
 
-_Other work noticed but not done._
+- The soil line under the story pictures is still very dark at night, as noted in task 007. It is a matter of taste, so it waits for Morgan.
