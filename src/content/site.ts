@@ -16,11 +16,31 @@ export const home = {
   headline: 'I build doors, and check who can open them.',
   intro: "I'm Morgan, a full-stack developer in Nairobi. I build web apps end to end, with security planned in from the start.",
   lookingFor: 'Open to full-stack roles, remote or in Nairobi.',
-};
+  opening: {
+    text: ['This is Nairobi, home to me and many other devs.', "Today I'll show you mine."],
+    headlight: 'Drive into the portfolio',
+    hint: 'Click the headlight',
+    hintTouch: 'Tap the headlight',
+    skip: 'Skip',
+    soundOff: 'Sound off',
+    soundOn: 'Sound on',
+    replay: 'Play the opening again',
+  },
+} as const;
 
 export const contact = {
   heading: 'My door is open.',
   text: "Tell me what you're building, or what's keeping you up about it.",
+  form: {
+    name: 'Your name',
+    email: 'Your email',
+    message: 'Your message',
+    send: 'Send message',
+    sending: 'Sending…',
+    sent: 'Thank you. Your message is on its way to me.',
+    failed: "Your message wasn't sent. Everything you typed is still here. Try again, or",
+    instead: 'email me instead',
+  },
 };
 
 export const summary = {
