@@ -28,4 +28,5 @@ The nine findings of the audit are fixed, and the story row moves by itself with
 - Isles of N: 400 tests pass. The site is online, but its islands say "no lessons yet" or "locked". The audit was wrong to call that a version to play.
 - The slider is the browser's own scroll bar. Firefox may hide it until the row is moved, depending on the computer's settings.
 - Six more findings were fixed after two later audits: the unsteady axe test, a story row that worked while it couldn't move, words lost while the form was sending, Back going to the wrong gate after two quick clicks, a reload that jumped up to the gate, and a form that sent only spaces.
+- A sixth audit led to four more fixes: Back, Forward and Back again keeps the gate, walks no longer fill the memory, `docs/design.md` says when day or night is chosen, and a slow form no longer claims that the message wasn't sent.
 - Not checked: Safari, a real screen reader, a tablet, a real phone.

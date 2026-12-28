@@ -21,9 +21,9 @@ Small on purpose. Test what can break without anyone noticing.
 - Every page loads with no console errors, sends the exact headers, and passes axe in both themes.
 - From the home page, each gate opens the right page: by mouse, by keyboard, and with JavaScript off.
 - The opening plays once, can be skipped with the button and with Escape, never plays on another page, and stands still with reduced motion.
-- Back returns to the same gate, a second click during the walk changes nothing, and a reload stays where the visitor is.
+- Back returns to the same gate, also after Forward. A second click during the walk changes nothing, and a reload stays where the visitor is.
 - The street still comes when the opening's files can't be loaded.
-- The contact form really sends its spam box, keeps the text when sending fails or is slow, takes no new words while it sends, refuses only spaces, and announces the result. The tests answer the request themselves and never send a real message.
+- The contact form really sends its spam box, keeps the text when sending fails or is slow, doesn't say "not sent" when it can't know, takes no new words while it sends, refuses only spaces, and announces the result. The tests answer the request themselves and never send a real message.
 - Both figures work by keyboard, with reduced motion and with JavaScript off.
 - Every page has its own title, description, address and share picture.
 - No request goes to another site.

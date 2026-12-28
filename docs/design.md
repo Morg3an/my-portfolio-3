@@ -97,7 +97,7 @@ Rules:
 
 ## Day and night
 
-- The site follows the time in Nairobi: day from 06:30 to 18:30, night otherwise. The button in the menu shows that time, switches the theme, and remembers the choice.
+- The site follows the time in Nairobi: day from 06:30 to 18:30, night otherwise. That is chosen when the page loads, so the colours never change while someone reads. The button in the menu shows that time, switches the theme, and remembers the choice.
 - Night applies to every page, not only the street.
 - At night on the home page, the lamps above the gates come on and warm light shows through the gaps.
 
