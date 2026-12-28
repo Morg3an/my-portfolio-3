@@ -93,7 +93,7 @@ The move uses the Web Animations API, because View Transitions animate a flat pi
 
 Two style files may load in either order: the dev server and the production build differ. A style that changes something it got from `shared.css.ts` doubles its selector, `'&&'`, so the order can't decide.
 
-The gate is remembered in the browser's history entry, so Back returns to it. It is forgotten once used, so a reload stays where the visitor is.
+The gate is remembered in the browser's history entry, so Back returns to it. It is forgotten after a reload or the next click, so the visitor's own place counts then.
 
 ## The site's address
 

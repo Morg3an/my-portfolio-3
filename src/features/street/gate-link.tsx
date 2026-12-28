@@ -45,11 +45,12 @@ function walkIn(link: HTMLElement, street: Element) {
     { delay: ARRIVE, duration: 10_000, fill: 'forwards' },
   );
   // A browser may keep this page and show it again on the way back. It must not still be zoomed in.
-  addEventListener('pagehide', () => {
+  // Not addEventListener: each walk would add one more, and each keeps a whole street in memory.
+  window.onpagehide = () => {
     walk.cancel();
     drift.cancel();
     delete link.dataset.open;
-  }, { once: true });
+  };
 }
 
 /** The same way back: the view moves out while the leaves close. */
@@ -71,13 +72,19 @@ export function GateLink({ href, children }: { href: string; children: ReactNode
   useEffect(() => {
     // Set below. Only the way back has it, so other visits start at the top.
     if ((history.state as { gate?: string } | null)?.gate !== href) return;
-    // Used once, or a reload would jump back up to the gate.
-    history.replaceState({ ...history.state, gate: undefined }, '');
     const link = ref.current;
     const street = link?.closest('[data-street]');
     link?.focus();
     if (link && street && inside === href && !matchMedia(still).matches) walkOut(link, street);
     inside = '';
+    // Kept for Forward and Back again. After a reload or a click, the visitor's own place counts.
+    const forget = () => { history.replaceState({ ...history.state, gate: undefined }, ''); };
+    addEventListener('beforeunload', forget);
+    addEventListener('click', forget, true);
+    return () => {
+      removeEventListener('beforeunload', forget);
+      removeEventListener('click', forget, true);
+    };
   }, [href]);
 
   return (

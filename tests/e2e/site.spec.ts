@@ -98,6 +98,11 @@ test('Back from a project returns to the same gate', async ({ page }) => {
   await page.goBack();
   await expect(gate).toBeFocused();
   await expect(gate).toBeInViewport();
+  await page.goForward();
+  await expect(page).toHaveURL('/work/localdoor');
+  await page.goBack();
+  await expect(gate).toBeFocused();
+  await expect(gate).toBeInViewport();
 
   // Only the way back goes to the gate. A reload stays where the visitor is.
   await page.evaluate(() => { scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }); });
@@ -105,6 +110,21 @@ test('Back from a project returns to the same gate', async ({ page }) => {
   await page.reload({ waitUntil: 'networkidle' });
   // Not to the pixel: until the fonts load, the page can be a few lines shorter or taller.
   await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - bottom)).toBeLessThan(60);
+  await expect(gate).not.toBeFocused();
+});
+
+test('Back from another page stays where the visitor was, not at the last gate', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const gate = page.getByRole('main').getByRole('link', { name: 'localdoor Being built' });
+  await gate.click();
+  await expect(page).toHaveURL('/work/localdoor');
+  await page.goBack();
+  await expect(gate).toBeFocused();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Writing' }).click();
+  await expect(page).toHaveURL('/writing');
+  await page.goBack();
+  await expect(page.getByRole('contentinfo')).toBeInViewport();
   await expect(gate).not.toBeFocused();
 });
 
