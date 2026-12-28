@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 import { requests, torUsers } from '../../src/content/figures';
 import { projects } from '../../src/content/projects';
 
+const times = (place: { times: number }) => `${place.times} ${torUsers.unit}`;
+
 test('the keyboard reaches the skip link first, then the menu', async ({ page }) => {
   await page.goto('/work');
   await page.keyboard.press('Tab');
@@ -97,6 +99,57 @@ test('Back from a project returns to the same gate', async ({ page }) => {
   await expect(gate).toBeInViewport();
 });
 
+test('walking in dissolves into the page, and going back zooms out to the same gate', async ({ page }) => {
+  // Notes how each page change was made.
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = (options) => {
+      const transition = start(options);
+      document.documentElement.dataset.types = [...transition.types].join();
+      return transition;
+    };
+  });
+  await page.goto('/');
+  await page.getByRole('main').getByRole('link', { name: 'localdoor Being built' }).click();
+  await expect(page).toHaveURL('/work/localdoor');
+  await expect(page.locator('html')).toHaveAttribute('data-types', 'walk');
+  // Notes, in the first picture of the way back, how far the leaf is open and how far the gate is from the middle.
+  await page.evaluate(() => {
+    new MutationObserver((_, observer) => {
+      const leaf = document.querySelector('[data-street] a[href="/work/localdoor"] > span > span');
+      if (!leaf) return;
+      observer.disconnect();
+      requestAnimationFrame(() => {
+        const box = leaf.closest('a')?.getBoundingClientRect() ?? new DOMRect();
+        document.documentElement.dataset.cosine = String(new DOMMatrix(getComputedStyle(leaf).transform).m11);
+        document.documentElement.dataset.aside = String(Math.abs(box.x + box.width / 2 - innerWidth / 2) / box.width);
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+  await page.goBack();
+  const moving = () => page.locator('[data-street]').evaluate((street) => street.getAnimations().length);
+  await expect.poll(moving, { intervals: [20] }).toBe(1);
+  await expect.poll(moving).toBe(0);
+  await expect(page.locator('[data-street] [data-open]')).toHaveCount(0);
+  // Past 60 degrees. A shut leaf has 1.
+  expect(Number(await page.locator('html').getAttribute('data-cosine'))).toBeLessThan(0.5);
+  // In widths of the gate.
+  expect(Number(await page.locator('html').getAttribute('data-aside'))).toBeLessThan(0.1);
+});
+
+test('at night the gates open when the visitor reaches the contact section, and by day they stay shut', async ({ page }) => {
+  for (const [theme, shut] of [['night', false], ['day', true]] as const) {
+    await page.addInitScript((saved) => localStorage.setItem('theme', saved), theme);
+    await page.goto('/');
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-street]')).toHaveAttribute('data-welcome');
+    const leaves = page.locator('[data-street] li a > span > span');
+    await expect(leaves).toHaveCount(10);
+    // A shut leaf has no depth in its matrix.
+    await expect.poll(() => leaves.evaluateAll((all) => all.filter((leaf) => new DOMMatrix(getComputedStyle(leaf).transform).isIdentity).length)).toBe(shut ? 10 : 0);
+  }
+});
+
 test('a gate opens at once with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -108,10 +161,10 @@ test('a gate opens at once with reduced motion', async ({ page }) => {
 test('the comparison with the world comes when it is asked for, by keyboard', async ({ page }) => {
   await page.goto('/work/censorship-monitor');
   const figure = page.getByRole('figure', { name: torUsers.title });
-  await expect(figure.getByText(torUsers.kenya.text)).toBeVisible();
-  await expect(figure.getByText(torUsers.world.text)).toBeHidden();
+  await expect(figure.getByText(times(torUsers.kenya))).toBeVisible();
+  await expect(figure.getByText(times(torUsers.world))).toBeHidden();
   await figure.getByRole('button', { name: torUsers.compare }).press('Enter');
-  await expect(figure.getByText(torUsers.world.text)).toBeVisible();
+  await expect(figure.getByText(times(torUsers.world))).toBeVisible();
   // Both start at zero, so their lengths are as 19 to 21.
   await expect.poll(async () => {
     const [kenya = 0, world = 1] = await figure.locator('dd > span:first-child').evaluateAll((bars) => bars.map((bar) => bar.getBoundingClientRect().width));
@@ -144,7 +197,7 @@ test.describe('without JavaScript', () => {
 test('without JavaScript both bars are there, and no button that does nothing', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
   await page.goto('/work/censorship-monitor');
-  await expect(page.getByText(torUsers.world.text, { exact: true })).toBeVisible();
+  await expect(page.getByText(times(torUsers.world), { exact: true })).toBeVisible();
   await expect(page.getByRole('button')).toHaveCount(0);
   await page.close();
 });
