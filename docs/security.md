@@ -5,15 +5,15 @@ A security-minded developer's site will be inspected by people who know how. The
 ## Headers, on every page
 
 ```
-Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: camera=(), microphone=(), geolocation=()
 ```
 
-- `'unsafe-inline'` for scripts is a known compromise: Next.js puts inline scripts in its static pages. We make up for it by never building HTML from outside text. Task 017 looks at hashes again.
+- `'unsafe-inline'` for scripts is a known compromise: Next.js puts inline scripts in its static pages. We make up for it by never building HTML from outside text. Hashes were looked at in task 017 and are not worth it yet: each page has its own 10 to 18 inline scripts and they change with every build, so a script would have to write a separate header for each page after each build, and one missed hash breaks that page. The site shows no text from visitors or other sites, so there is little for them to stop. Look again if that changes.
 - `'unsafe-eval'` may appear on the development server only. A test checks production.
-- Task 014 adds `https://api.web3forms.com` to `connect-src`, and nothing else.
+- `https://api.web3forms.com` is there for the contact form, and is the only other site a page may talk to.
 
 ## Privacy
 

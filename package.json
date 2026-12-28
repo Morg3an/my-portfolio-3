@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "test:e2e": "bun run build && playwright test"
+    "test:e2e": "NEXT_PUBLIC_WEB3FORMS_KEY=not-a-real-key bun run build && playwright test"
   },
   "dependencies": {
     "@vanilla-extract/css": "1.21.3",

@@ -34,6 +34,13 @@ Heading: **My door is open.**
 
 > Tell me what you're building, or what's keeping you up about it.
 
+Form (hidden without JavaScript or without a key):
+
+- Labels: `Your name`, `Your email`, `Your message`
+- Button: `Send message`, and `Sending…` while it sends
+- Sent: `Thank you. Your message is on its way to me.`
+- Not sent: `Your message wasn't sent. Everything you typed is still here. Try again, or email me instead.` The last words are the email link
+
 Links: `Email Morgan`, `GitHub`, `LinkedIn`, `Download CV`
 
 ## Page details
