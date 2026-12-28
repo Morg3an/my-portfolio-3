@@ -29,9 +29,14 @@ function securityHeaders(isDevServer: boolean) {
 }
 
 export default function config(phase: string): NextConfig {
+  // Without these the build passes, but the links point to localhost and the contact form is gone.
+  for (const name of ['VERCEL_PROJECT_PRODUCTION_URL', 'NEXT_PUBLIC_WEB3FORMS_KEY']) {
+    if (process.env.VERCEL_ENV === 'production' && !process.env[name]) throw new Error(`${name} is missing. See docs/tasks/017-launch.md.`);
+  }
   return withVanillaExtract({
     // Otherwise `next dev` writes its own instructions into our AGENTS.md.
     agentRules: false,
+    poweredByHeader: false,
     experimental: { agentUpgrade: false },
     headers: async () => [{ source: '/:path*', headers: securityHeaders(phase === PHASE_DEVELOPMENT_SERVER) }],
   });

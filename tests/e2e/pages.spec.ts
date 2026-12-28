@@ -19,6 +19,7 @@ for (const path of [...PAGES, ...MISSING]) {
     expect(response.status()).toBe(missing ? 404 : 200);
     const headers = response.headers();
     expect(headers['content-security-policy']).toBe(CSP);
+    expect(headers).not.toHaveProperty('x-powered-by');
     expect(headers['x-content-type-options']).toBe('nosniff');
     expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(headers['permissions-policy']).toBe('camera=(), microphone=(), geolocation=()');

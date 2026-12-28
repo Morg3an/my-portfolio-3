@@ -56,7 +56,7 @@ Nothing on the site was changed for these: the copy is approved, so Morgan decid
 
 ### Steps for Morgan
 
-1. In Vercel, import this repo. Under Environment Variables, keep "Automatically expose System Environment Variables" on, because the site's address comes from it.
+1. In Vercel, import this repo. Under Environment Variables, keep "Automatically expose System Environment Variables" on, because the site's address comes from it. Add the key from step 2 before the first deploy: a live build stops without it.
 2. Get a key at https://web3forms.com and add it as `NEXT_PUBLIC_WEB3FORMS_KEY`. Deploy, then send yourself a message.
 3. Run PageSpeed Insights on the address, visit once with a screen reader, on a real phone, and in Firefox and Safari.
 4. In version 2's `vercel.json`, add this next to `headers`, with the new address in place of `NEW-ADDRESS`:

@@ -1,6 +1,9 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { globSync, readFileSync } from 'node:fs';
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
+import config from '../next.config';
+
+afterEach(() => { vi.unstubAllEnvs(); });
 
 const PHONE = /(?<!\d)(?:\+?254[\s().-]*0?|0)[\s().-]*[17](?:[\s().-]?\d){8}(?!\d)/;
 
@@ -31,4 +34,13 @@ test.skipIf(!canReadPdf && !inCi)('no phone number and no referee in the CV (nee
 
 test('styles live in .css.ts files only', () => {
   expect(globSync('{src,public,tests}/**/*.{css,scss}')).toEqual([]);
+});
+
+test.each(['VERCEL_PROJECT_PRODUCTION_URL', 'NEXT_PUBLIC_WEB3FORMS_KEY'])('a live build stops when %s is missing', (missing) => {
+  vi.stubEnv('VERCEL_ENV', 'production');
+  vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'example.com');
+  vi.stubEnv('NEXT_PUBLIC_WEB3FORMS_KEY', 'a-key');
+  expect(() => config('phase-production-build')).not.toThrow();
+  vi.stubEnv(missing, '');
+  expect(() => config('phase-production-build')).toThrow(missing);
 });
