@@ -11,7 +11,7 @@ export function Story() {
   return (
     <div className={page}>
       <h1 className={title}>{story.heading}</h1>
-      <Belt>
+      <Belt words={story.row}>
         <div className={css.gate}>
           <p className={css.gateSign}>{portrait.sign}</p>
           <Image src="/portrait.jpg" alt={portrait.alt} width={800} height={950} sizes="20rem" preload className={css.portrait} />

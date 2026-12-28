@@ -6,6 +6,8 @@ Heading: **It started with a phone**
 
 The portrait stands in its own gate first, with the sign `Morgan`. Its text alternative is `Illustrated portrait of Morgan`.
 
+The button under the moving row says `Pause the story`, and `Play the story` once it is paused.
+
 | Title | Text | Drawing |
 |---|---|---|
 | Age 13 | My first good phone was a Huawei IDEOS. I couldn't believe how much ran on something that small. | `story-phone` |

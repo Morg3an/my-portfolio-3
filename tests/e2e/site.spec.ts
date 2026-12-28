@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { requests, torUsers } from '../../src/content/figures';
 import { projects } from '../../src/content/projects';
+import { story } from '../../src/content/story';
 
 const times = (place: { times: number }) => `${place.times} ${torUsers.unit}`;
 
@@ -163,6 +164,11 @@ test('the comparison with the world comes when it is asked for, by keyboard', as
   const figure = page.getByRole('figure', { name: torUsers.title });
   await expect(figure.getByText(times(torUsers.kenya))).toBeVisible();
   await expect(figure.getByText(times(torUsers.world))).toBeHidden();
+  // The count that lies over the number is for the eye only.
+  const { nodes } = await (await page.context().newCDPSession(page)).send('Accessibility.getFullAXTree');
+  const heard = nodes.filter((node) => !node.ignored && node.role?.value === 'StaticText').map((node) => String(node.name?.value).trim());
+  expect(heard).toContain(String(torUsers.kenya.times));
+  expect(heard).not.toContain('0');
   await figure.getByRole('button', { name: torUsers.compare }).press('Enter');
   await expect(figure.getByText(times(torUsers.world))).toBeVisible();
   // Both start at zero, so their lengths are as 19 to 21.
@@ -224,25 +230,51 @@ test('the CV opens, and downloads under its full name', async ({ page, request }
   expect((await download).suggestedFilename()).toBe('Keath Morgan Mulweye CV.pdf');
 });
 
-test('the story scrolls sideways by wheel and keyboard when wide, and is a column on a phone', async ({ page }) => {
+test('the story drifts by itself, rests while it is used, and stops with its button', async ({ page }) => {
   await page.goto('/story');
   const row = page.getByRole('region', { name: 'My story, in order' });
   const left = () => row.evaluate((element) => element.scrollLeft);
-  await row.hover();
-  await page.mouse.wheel(0, 300);
-  await expect.poll(left).toBe(300);
-  expect(await page.evaluate(() => scrollY)).toBe(0);
-  await row.focus();
-  await page.keyboard.press('ArrowRight');
-  await expect.poll(left).toBeGreaterThan(300);
+  await expect.poll(left).toBeGreaterThan(10);
 
-  // At the end of the row, the wheel moves the page again.
-  await row.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
+  // The wheel moves the page, not the row, even over the row. And the row rests under the mouse.
+  await row.hover();
+  const rested = await left();
   await page.mouse.wheel(0, 200);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  expect(await left()).toBe(rested);
+  await page.mouse.move(0, 0);
 
+  // At the end it turns round. Moving it by hand makes it rest first.
+  await row.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
+  const end = await left();
+  await page.waitForTimeout(1000);
+  expect(await left()).toBe(end);
+  await expect.poll(left).toBeLessThan(end - 10);
+
+  await page.getByRole('button', { name: story.row.pause }).click();
+  const paused = await left();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(4000);
+  expect(await left()).toBe(paused);
+  await expect(page.getByRole('button', { name: story.row.play })).toBeVisible();
+
+  await row.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(left).not.toBe(paused);
+});
+
+test('the story stands still with reduced motion, and is a column on a phone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/story');
+  const row = page.getByRole('region', { name: 'My story, in order' });
+  await page.waitForTimeout(4000);
+  expect(await row.evaluate((element) => element.scrollLeft)).toBe(0);
+  await expect(page.getByRole('button', { name: story.row.pause })).toBeHidden();
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
   expect(await row.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+  await expect(page.getByRole('button', { name: story.row.pause })).toBeHidden();
   await expect(page.getByAltText('Illustrated portrait of Morgan')).toBeVisible();
 });

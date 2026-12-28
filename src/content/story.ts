@@ -2,6 +2,7 @@ import type { Chapter } from './types';
 
 export const story = {
   heading: 'It started with a phone',
+  row: { pause: 'Pause the story', play: 'Play the story' },
   portrait: { sign: 'Morgan', alt: 'Illustrated portrait of Morgan' },
   fixing: {
     heading: 'People still call me when things break',

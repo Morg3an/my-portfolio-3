@@ -1,6 +1,9 @@
 import { globalStyle, style } from '@vanilla-extract/css';
-import { gutter, sign } from '@/ui/shared.css';
+import { gutter, quietButton, sign } from '@/ui/shared.css';
 import { colour, size, space, wide } from '@/ui/tokens.css';
+
+// The red of the soil, a little lighter, so it shows by day and by night.
+const HANDLE = '#C2603A';
 
 export const belt = style({
   display: 'grid',
@@ -15,7 +18,20 @@ export const belt = style({
       padding: `0 ${gutter} ${space.m}`,
     },
   },
+  // The browser's own scroll bar is the slider. Firefox doesn't know these three, and gets its own way below.
+  '::-webkit-scrollbar': { height: 16 },
+  '::-webkit-scrollbar-track': { background: colour.panel },
+  '::-webkit-scrollbar-thumb': { background: HANDLE },
+  '@supports': { 'not selector(::-webkit-scrollbar)': { scrollbarColor: `${HANDLE} ${colour.panel}` } },
 });
+
+// Only where the row moves by itself.
+export const pause = style([quietButton, {
+  justifySelf: 'start',
+  cursor: 'pointer',
+  selectors: { '&&': { display: 'none' } },
+  '@media': { [`${wide} and (prefers-reduced-motion: no-preference) and (scripting: enabled)`]: { selectors: { '&&': { display: 'inline-flex' } } } },
+}]);
 
 export const gate = style({
   width: '100%',

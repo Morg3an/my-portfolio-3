@@ -1,27 +1,53 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
-import { belt } from './story.css';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { still } from '@/ui/motion';
+import { belt, pause } from './story.css';
 
-/** A row that scrolls sideways on wide screens. The browser handles touch and arrow keys; this adds the wheel. */
-export function Belt({ children }: { children: ReactNode }) {
+/** Pixels a second. */
+const SPEED = 40;
+/** How long the row rests after the visitor lets go. */
+const REST = 3000;
+
+/** On wide screens, a row that drifts from end to end and back. The browser's own scrolling moves it by hand. */
+export function Belt({ words, children }: { words: { pause: string; play: string }; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(true);
 
   useEffect(() => {
     const row = ref.current;
-    if (!row) return;
-    function onWheel(event: WheelEvent) {
-      if (!row || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      const before = row.scrollLeft;
-      // Firefox counts in lines, not pixels.
-      row.scrollLeft += event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1);
-      // At either end the row doesn't move, so the page scrolls as usual.
-      if (row.scrollLeft !== before) event.preventDefault();
-    }
-    // React's own onWheel is passive, and could not hold the page still.
-    row.addEventListener('wheel', onWheel, { passive: false });
-    return () => row.removeEventListener('wheel', onWheel);
-  }, []);
+    if (!row || !playing) return;
+    const reduced = matchMedia(still);
+    let at = row.scrollLeft;
+    let direction = 1;
+    let last = performance.now();
+    let restUntil = last + REST;
 
-  return <div ref={ref} className={belt} role="region" aria-label="My story, in order" tabIndex={0}>{children}</div>;
+    const step = (now: number) => {
+      // Somewhere else than we left it: the visitor used the slider, a swipe or the arrow keys.
+      const moved = Math.abs(row.scrollLeft - at) > 1;
+      if (moved || reduced.matches || row.matches(':hover, :focus-visible')) {
+        at = row.scrollLeft;
+        restUntil = now + REST;
+      } else if (now > restUntil) {
+        const end = row.scrollWidth - row.clientWidth;
+        // A tab in the background gets no frames, so the first one back may not count for all that time.
+        at = Math.max(0, Math.min(end, at + (direction * SPEED * Math.min(now - last, 50)) / 1000));
+        if (at === 0) direction = 1;
+        else if (at === end) direction = -1;
+        row.scrollLeft = at;
+      }
+      last = now;
+      frame = requestAnimationFrame(step);
+    };
+    let frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [playing]);
+
+  return (
+    <>
+      <div ref={ref} className={belt} role="region" aria-label="My story, in order" tabIndex={0}>{children}</div>
+      <button type="button" className={pause} onClick={() => { setPlaying(!playing); }}>{playing ? words.pause : words.play}</button>
+    </>
+  );
 }
