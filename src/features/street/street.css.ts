@@ -18,7 +18,9 @@ globalStyle(`main:has(${street})`, { overflowX: 'clip' });
 
 // Hidden from the first paint until the opening lies over it. If the opening never comes, the page shows itself.
 const show = keyframes({ to: { visibility: 'visible' } });
-globalStyle(':root[data-opening="play"]', { overflow: 'hidden', background: '#2A3978' });
+globalStyle(':root[data-opening="play"]', { background: '#2A3978' });
+// Only while the opening is really there, or a page whose scripts never come could not be scrolled.
+globalStyle(':root[data-opening="play"]:has(dialog[open])', { overflow: 'hidden' });
 globalStyle(`:root[data-opening="play"] body:has(${street})`, { visibility: 'hidden', animation: `${show} 0s 4s forwards` });
 
 // Leaving the opening: it fades out while the street settles from 90%.

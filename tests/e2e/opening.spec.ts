@@ -94,3 +94,13 @@ test('the street still comes when the opening cannot load its files', async ({ p
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('html')).not.toHaveAttribute('data-opening');
 });
+
+test('the page can be scrolled when no script file comes', async ({ page }) => {
+  await page.route('**/*.js', (route) => route.abort());
+  await page.goto('/');
+  // It shows itself after 4 seconds.
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 8000 });
+  await page.mouse.move(400, 400);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+});
