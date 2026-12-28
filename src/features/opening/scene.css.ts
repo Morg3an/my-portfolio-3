@@ -68,8 +68,8 @@ export const mall = style([
   { position: 'absolute', left: px(1430), top: px(784), transform: 'translateX(-50%)', fontSize: px(15), color: '#FFE9B8' },
 ]);
 
-// Three small cars cross the expressway once.
-const cross = keyframes({ from: { transform: `translateX(${px(-60)})` }, to: { transform: `translateX(${px(1980)})` } });
+// Small cars cross the expressway in both directions, each at its own speed.
+const cross = keyframes({ from: { translate: px(-90) }, to: { translate: px(2010) } });
 const car = style({
   position: 'absolute',
   left: 0,
@@ -80,11 +80,17 @@ const car = style({
   '::before': { content: '', position: 'absolute', right: px(-3), top: px(7), width: px(9), height: px(6), background: '#FFE9A8' },
   '::after': { content: '', position: 'absolute', left: px(-2), top: px(7), width: px(6), height: px(6), background: '#E2394E' },
 });
-export const cars = [
-  style([car, { top: px(688), transform: `translateX(${px(560)})` }, play(`${cross} 9s linear both`)]),
-  style([car, { top: px(684), transform: `translateX(${px(830)})` }, play(`${cross} 8s linear 1s reverse both`)]),
-  style([car, { top: px(688), transform: `translateX(${px(1400)})` }, play(`${cross} 7.5s linear 3s both`)]),
-];
+export const cars = Array.from({ length: 9 }, (_, i) => {
+  const back = i % 2 === 1;
+  const at = (i * 263) % 2100;
+  const seconds = 2100 / (150 + i * 17);
+  const done = back ? 1 - at / 2100 : at / 2100;
+  return style([
+    car,
+    { top: px(back ? 684 : 688), translate: px(at - 90), scale: back ? '-1 1' : undefined },
+    play(`${cross} ${seconds.toFixed(2)}s linear ${(-done * seconds).toFixed(2)}s infinite ${back ? 'reverse' : 'normal'}`),
+  ]);
+});
 
 const ARRIVE = '3.5s cubic-bezier(0.215, 0.61, 0.355, 1) 0.5s backwards';
 const driveIn = keyframes({ from: { transform: `translateX(calc(var(--left) - ${px(620)}))` } });
@@ -93,7 +99,11 @@ export const drive = style([
   { position: 'absolute', left: 0, top: px(752), transform: `translateX(${px(622)})`, pointerEvents: 'none' },
   play(`${driveIn} ${ARRIVE}`),
 ]);
-export const matatu = style({ display: 'block', width: px(400) });
+const shake = keyframes({ from: { transform: `translateY(${px(-1.3)})` }, to: { transform: `translateY(${px(1.3)})` } });
+export const matatu = style([
+  { display: 'block', width: px(400) },
+  play(`${shake} 150ms ease-in-out 500ms 23 alternate`), // Until it stops.
+]);
 export const dayMatatu = style([matatu, day]);
 export const wheel = style(play(`${keyframes({ from: { transform: 'rotate(-2600deg)' } })} ${ARRIVE}`));
 

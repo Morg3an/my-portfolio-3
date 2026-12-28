@@ -68,7 +68,7 @@ export default function Scene(): ReactNode {
       <div ref={stage} className={css.stage}>
         <div className={css.back} />
         <span className={css.mall} aria-hidden="true">Garden City</span>
-        {[0, 1, 2].map((car) => <i key={car} className={css.cars[car]} />)}
+        {css.cars.map((car) => <i key={car} className={car} />)}
         <div className={css.drive}>
           <Matatu className={css.matatu} wheel={css.wheel} />
           <div className={css.beam} />
