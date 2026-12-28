@@ -14,9 +14,9 @@ async function fill(page: Page) {
 
 const send = (page: Page) => page.getByRole('button', { name: words.send }).click();
 
-async function saysItFailed(page: Page) {
+async function saysItFailed(page: Page, message = words.failed) {
   const result = page.getByRole('status');
-  await expect(result).toContainText(words.failed);
+  await expect(result).toContainText(message);
   await expect(result.getByRole('link', { name: words.instead })).toHaveAttribute('href', `mailto:${site.email}`);
   await expect(page.getByLabel(words.name)).toHaveValue(typed.name);
   await expect(page.getByLabel(words.email)).toHaveValue(typed.email);
@@ -94,7 +94,7 @@ test('gives up after 10 seconds, and a second click meanwhile sends nothing', as
   for (const label of [words.name, words.email, words.message]) await expect(page.getByLabel(label)).not.toBeEditable();
   await page.waitForTimeout(8000);
   await expect(page.getByRole('status')).toHaveText(words.sending);
-  await saysItFailed(page);
+  await saysItFailed(page, words.slow);
   await expect(page.getByLabel(words.message)).toBeEditable();
   expect(requests).toBe(1);
 });

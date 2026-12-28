@@ -8,7 +8,7 @@ import { field, form as formStyle } from './form.css';
 const { form: words } = contact;
 
 export function ContactForm({ accessKey }: { accessKey: string }) {
-  const [state, setState] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready');
+  const [state, setState] = useState<'ready' | 'sending' | 'sent' | 'failed' | 'slow'>('ready');
 
   async function send(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,8 +26,9 @@ export function ContactForm({ accessKey }: { accessKey: string }) {
       if (!success) throw new Error('refused');
       form.reset();
       setState('sent');
-    } catch {
-      setState('failed');
+    } catch (error) {
+      // Without an answer in time, the message may still have arrived.
+      setState(error instanceof DOMException && error.name === 'TimeoutError' ? 'slow' : 'failed');
     }
   }
 
@@ -48,7 +49,7 @@ export function ContactForm({ accessKey }: { accessKey: string }) {
       <p role="status">
         {state === 'sending' && <span className={hidden}>{words.sending}</span>}
         {state === 'sent' && words.sent}
-        {state === 'failed' && <>{words.failed} <a href={`mailto:${site.email}`}>{words.instead}</a>.</>}
+        {(state === 'failed' || state === 'slow') && <>{words[state]} <a href={`mailto:${site.email}`}>{words.instead}</a>.</>}
       </p>
     </form>
   );

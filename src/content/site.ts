@@ -39,6 +39,7 @@ export const contact = {
     sending: 'Sending…',
     sent: 'Thank you. Your message is on its way to me.',
     failed: "Your message wasn't sent. Everything you typed is still here. Try again, or",
+    slow: "This is taking too long, so I can't tell if your message was sent. Everything you typed is still here. Try again, or",
     instead: 'email me instead',
   },
 };
