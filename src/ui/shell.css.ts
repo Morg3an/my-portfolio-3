@@ -1,0 +1,58 @@
+import { style } from '@vanilla-extract/css';
+import { gutter, sign } from './shared.css';
+import { colour, size, space } from './tokens.css';
+
+const notOnPaper = { '@media': { print: { display: 'none' } } };
+
+export const skip = style({
+  position: 'absolute',
+  left: space.s,
+  top: space.s,
+  zIndex: 1,
+  padding: space.s,
+  background: colour.button,
+  color: colour.buttonText,
+  selectors: { '&:not(:focus)': { transform: 'translateY(-200%)' } },
+  ...notOnPaper,
+});
+
+const bar = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  columnGap: space.m,
+  padding: `${space.xs} ${gutter}`,
+  ...notOnPaper,
+});
+
+export const header = style([bar, { justifyContent: 'space-between' }]);
+export const footer = style([bar, { borderTop: `2px solid ${colour.line}` }]);
+
+export const main = style({ flex: 1, ':focus': { outline: 'none' } });
+
+export const link = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  minHeight: 44,
+  textDecoration: 'none',
+  ':hover': { textDecoration: 'underline' },
+  selectors: { '&[aria-current]': { textDecoration: 'underline', textDecorationThickness: '0.2em' } },
+});
+
+export const name = style([link, sign, { fontSize: size.body }]);
+
+export const menu = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: space.m });
+
+export const themeButton = style({
+  minHeight: 44,
+  padding: `0 ${space.s}`,
+  background: 'transparent',
+  color: 'inherit',
+  border: '3px solid currentColor',
+  borderRadius: 4,
+  cursor: 'pointer',
+  selectors: {
+    // Without JavaScript nothing sets the theme, and the button could not do anything.
+    ':root:not([data-theme]) &': { display: 'none' },
+  },
+});

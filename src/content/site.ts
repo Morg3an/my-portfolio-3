@@ -1,0 +1,73 @@
+import type { EarlierWork } from './types';
+
+export const site = {
+  name: 'Keath Morgan Mulweye',
+  title: 'Keath Morgan Mulweye, full-stack developer in Nairobi',
+  description:
+    'Full-stack developer in Nairobi building web apps end to end in TypeScript, Python, Go and C#, with security planned in from the start.',
+  email: 'mulweyemorgan12@gmail.com',
+  github: 'https://github.com/Morg3an',
+  linkedin: 'https://www.linkedin.com/in/keath-morgan-7456a9239',
+};
+
+export const cv = { href: '/keath-morgan-mulweye-cv.pdf', fileName: 'Keath Morgan Mulweye CV.pdf' };
+
+export const home = {
+  headline: 'I build doors, and check who can open them.',
+  intro: "I'm Morgan, a full-stack developer in Nairobi. I build web apps end to end, with security planned in from the start.",
+  lookingFor: 'Open to full-stack roles, remote or in Nairobi.',
+};
+
+export const contact = {
+  heading: 'My door is open.',
+  text: "Tell me what you're building, or what's keeping you up about it.",
+};
+
+export const summary = {
+  heading: 'Keath Morgan Mulweye',
+  intro:
+    'Full-stack developer in Nairobi. I build web apps and APIs in TypeScript, Python, Go and C#, with security planned in from the start. Open to full-stack roles, remote or in Nairobi.',
+};
+
+export const work = {
+  heading: 'Work',
+  intro: "Five projects I can walk you through line by line. Each page says what works, what you can check and what isn't finished.",
+};
+
+export const earlierWork: EarlierWork[] = [
+  {
+    name: 'Pizza delivery API',
+    when: 'started in 2024',
+    text: 'I came back to this one in December 2026 to see it with fresh eyes. I blocked path traversal, moved the passwords to scrypt, capped request sizes and added 20 tests. It still uses no outside libraries.',
+    code: { text: 'Code', href: 'https://github.com/Morg3an/api-pizza-delivery' },
+  },
+  {
+    name: 'Parent-Teacher Communication App',
+    when: '2023 to 2025',
+    text: 'A Django app where parents and teachers message each other and plan meetings.',
+    code: { text: 'Code', href: 'https://github.com/Morg3an/parent-teacher-comm-app' },
+  },
+];
+
+export const olderPortfolios = {
+  heading: 'Older portfolios',
+  first: { text: 'Version 2', href: 'https://github.com/Morg3an/my-portfolio-2' },
+  between: 'and',
+  second: { text: 'version 1', href: 'https://github.com/Morg3an/my-portfolio' },
+  rest: ', if you want to see how far this has come.',
+};
+
+export const writing = {
+  heading: 'Writing',
+  articles: [
+    {
+      title: "I built a censorship monitor for Kenya. Its biggest alarm wasn't censorship.",
+      where: 'Medium, 11 December 2026.',
+      text: 'How a 19-fold jump in Tor use turned out to be a worldwide software fault.',
+      link: {
+        text: 'Read it',
+        href: 'https://medium.com/@mulweyemorgan12/i-built-a-censorship-monitor-for-kenya-its-biggest-alarm-wasnt-censorship-5b41586fe465',
+      },
+    },
+  ],
+};

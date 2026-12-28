@@ -1,0 +1,39 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import '@/ui/global.css';
+import { site } from '@/content/site';
+import { anybody, atkinson } from '@/ui/fonts/fonts';
+import { Menu } from '@/ui/menu';
+import { footer, header, link, main, name, skip } from '@/ui/shell.css';
+import { ThemeScript } from '@/ui/theme-script';
+
+export const metadata: Metadata = {
+  title: { default: site.title, template: `%s, ${site.name}` },
+  description: site.description,
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    // The script changes data-theme before React starts, so the two may differ here.
+    <html lang="en-GB" className={`${anybody.variable} ${atkinson.variable}`} suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body>
+        <a href="#main" className={skip}>Skip to the main content</a>
+        <header className={header}>
+          <Link href="/" className={name}>{site.name}</Link>
+          <Menu />
+        </header>
+        <main id="main" tabIndex={-1} className={main}>{children}</main>
+        <footer className={footer}>
+          <Link href="/writing" className={link}>Writing</Link>
+          <a href={site.github} className={link}>GitHub</a>
+          <a href={site.linkedin} className={link}>LinkedIn</a>
+          <a href={`mailto:${site.email}`} className={link}>Email Morgan</a>
+        </footer>
+      </body>
+    </html>
+  );
+}
