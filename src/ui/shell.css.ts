@@ -8,7 +8,7 @@ export const skip = style({
   position: 'absolute',
   left: space.s,
   top: space.s,
-  zIndex: 1,
+  zIndex: 2,
   padding: space.s,
   background: colour.button,
   color: colour.buttonText,
@@ -25,8 +25,9 @@ const bar = style({
   ...notOnPaper,
 });
 
-export const header = style([bar, { justifyContent: 'space-between' }]);
-export const footer = style([bar, { borderTop: `2px solid ${colour.line}` }]);
+// On the home page the street lies behind it.
+export const header = style([bar, { position: 'relative', zIndex: 1, justifyContent: 'space-between', color: colour.skyText }]);
+export const footer = style([bar, { background: colour.page, borderTop: `2px solid ${colour.line}` }]);
 
 export const main = style({ flex: 1, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', ':focus': { outline: 'none' } });
 

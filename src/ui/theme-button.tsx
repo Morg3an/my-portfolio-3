@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { still } from './motion';
 import { hidden } from './shared.css';
 import { themeButton } from './shell.css';
 import { nairobiTime } from './theme';
@@ -11,6 +12,12 @@ function everySecond(tick: () => void) {
 }
 
 function switchTheme() {
+  // The browser fades from one picture of the page to the other. See global.css.ts.
+  if ('startViewTransition' in document && !matchMedia(still).matches) document.startViewTransition(change);
+  else change();
+}
+
+function change() {
   const { dataset } = document.documentElement;
   const theme = dataset.theme === 'night' ? 'day' : 'night';
   dataset.theme = theme;

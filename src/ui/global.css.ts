@@ -26,3 +26,5 @@ globalStyle('button', { font: 'inherit' });
 globalStyle('a', { color: 'inherit', textUnderlineOffset: '0.2em' });
 globalStyle('a:hover', { textDecorationThickness: '0.15em' });
 globalStyle(':focus-visible', { outline: `3px solid ${colour.text}`, outlineOffset: 3 });
+// Only the theme button starts one of these.
+globalStyle('::view-transition-old(root), ::view-transition-new(root)', { animationDuration: '600ms' });

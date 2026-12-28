@@ -1,30 +1,28 @@
-import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { projects } from '@/content/projects';
 import { home } from '@/content/site';
-import { hidden, lead, prose, section } from '@/ui/shared.css';
-import { cards, gates, headline, name } from './street.css';
+import { hidden } from '@/ui/shared.css';
+import { Gate } from './gate';
+import { end, headline, horizon, intro, lookingFor, row, sky, skyline, street, vine, wall } from './street.css';
 
-export function Street() {
+/** `last` stands at the end of the row of gates. */
+export function Street({ last }: { last: ReactNode }) {
   return (
-    <>
-      <div className={section}>
-        <h1 className={headline}>{home.headline}</h1>
-        <p className={lead}>{home.intro}</p>
-        <p className={prose}><strong>{home.lookingFor}</strong></p>
+    <div data-street className={street}>
+      <div className={sky}>
+        <div className={horizon}><div className={skyline} /></div>
+        <div className={vine} />
+        <h1 tabIndex={-1} className={headline}>{home.headline}</h1>
+        <p className={intro}>{home.intro}</p>
+        <p className={lookingFor}>{home.lookingFor}</p>
       </div>
-      <section aria-labelledby="projects">
+      <section className={wall} aria-labelledby="projects">
         <h2 id="projects" className={hidden}>Projects</h2>
-        <ul className={gates}>
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <Link href={`/work/${project.slug}`} className={cards[project.slug]}>
-                <span className={name}>{project.sign}</span>{' '}
-                <span>{project.statusShort}</span>
-              </Link>
-            </li>
-          ))}
+        <ul className={row}>
+          {projects.map((project) => <li key={project.slug}><Gate project={project} /></li>)}
+          <li className={end}>{last}</li>
         </ul>
       </section>
-    </>
+    </div>
   );
 }
