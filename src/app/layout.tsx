@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import '@/ui/global.css';
+import { address } from '@/content/address';
 import { site } from '@/content/site';
 import { anybody, atkinson } from '@/ui/fonts/fonts';
 import { Menu } from '@/ui/menu';
@@ -9,8 +10,12 @@ import { footer, header, link, main, name, skip } from '@/ui/shell.css';
 import { ThemeScript } from '@/ui/theme-script';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(address),
   title: { default: site.title, template: `%s, ${site.name}` },
   description: site.description,
+  // Each page's own address.
+  alternates: { canonical: './' },
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_GB', url: './' },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

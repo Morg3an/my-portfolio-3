@@ -34,8 +34,8 @@ export default defineConfig(
     },
   },
   {
-    // The one allowed use: a fixed script that sets the theme before the first paint.
-    files: ['src/ui/theme-script.tsx'],
+    // The two allowed uses, both fixed text of our own: the script that runs before the first paint, and the data for search engines.
+    files: ['src/ui/theme-script.tsx', 'src/app/person-data.tsx'],
     rules: { 'no-restricted-syntax': ['error', ...noHtmlSinks] },
   },
   {

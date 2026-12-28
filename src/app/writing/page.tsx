@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { writing } from '@/content/site';
 import { heading, page, prose, section, title } from '@/ui/shared.css';
 
-export const metadata: Metadata = { title: writing.heading };
+export const metadata: Metadata = { title: writing.heading, description: writing.articles[0]?.text };
 
 export default function Writing() {
   return (

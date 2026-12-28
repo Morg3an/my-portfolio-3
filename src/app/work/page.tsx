@@ -4,7 +4,7 @@ import { projects } from '@/content/projects';
 import { earlierWork, olderPortfolios, work } from '@/content/site';
 import { heading, lead, page, prose, section, table, title } from '@/ui/shared.css';
 
-export const metadata: Metadata = { title: work.heading };
+export const metadata: Metadata = { title: work.heading, description: work.intro };
 
 export default function Work() {
   const { first, between, second, rest } = olderPortfolios;

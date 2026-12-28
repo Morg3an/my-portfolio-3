@@ -12,7 +12,8 @@ export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  return { title: projects.find((project) => project.slug === slug)?.name };
+  const project = projects.find((one) => one.slug === slug);
+  return { title: project?.name, description: project?.lead };
 }
 
 export default async function CaseStudyPage({ params }: Props) {
