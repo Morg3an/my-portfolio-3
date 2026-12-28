@@ -40,6 +40,12 @@ for (const path of [...PAGES, ...MISSING]) {
       await page.goto(path);
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+      // Shows how each animation ends, or axe may measure words that are still fading in.
+      await page.evaluate(() => {
+        for (const animation of document.getAnimations()) {
+          if (Number.isFinite(Number(animation.effect?.getComputedTiming().endTime))) animation.finish();
+        }
+      });
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       // The browser reports the 404 of the page itself.
       expect(problems.filter((problem) => !(missing && problem.includes('404')))).toEqual([]);

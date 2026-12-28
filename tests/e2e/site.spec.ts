@@ -98,6 +98,23 @@ test('Back from a project returns to the same gate', async ({ page }) => {
   await page.goBack();
   await expect(gate).toBeFocused();
   await expect(gate).toBeInViewport();
+
+  // Only the way back goes to the gate. A reload stays where the visitor is.
+  await page.evaluate(() => { scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }); });
+  const bottom = await page.evaluate(() => scrollY);
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(bottom);
+  await expect(gate).not.toBeFocused();
+});
+
+test('a second gate clicked during the walk changes nothing', async ({ page }) => {
+  await page.goto('/');
+  const gate = (slug: string) => page.locator(`[data-street] a[href="/work/${slug}"]`);
+  await gate('localdoor').click();
+  await gate('ticket-exchange').evaluate((link: HTMLElement) => { link.click(); });
+  await expect(page).toHaveURL('/work/localdoor');
+  await page.goBack();
+  await expect(gate('localdoor')).toBeFocused();
 });
 
 test('walking in dissolves into the page, and going back zooms out to the same gate', async ({ page }) => {
@@ -293,17 +310,39 @@ test('the mouse pulls the story along by its pictures, and can still select its 
 });
 
 test('the story stands still with reduced motion, and is a column on a phone', async ({ page }) => {
+  // Counts the frames that are asked for.
+  await page.addInitScript(() => {
+    const ask = requestAnimationFrame;
+    let count = 0;
+    window.requestAnimationFrame = (callback) => {
+      document.documentElement.dataset.frames = String(count += 1);
+      return ask(callback);
+    };
+  });
+  const framesInASecond = async () => {
+    const frames = async () => Number(await page.locator('html').getAttribute('data-frames'));
+    const before = await frames();
+    await page.waitForTimeout(1000);
+    return await frames() - before;
+  };
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/story');
   const row = page.getByRole('region', { name: 'My story, in order' });
   await page.waitForTimeout(4000);
   expect(await row.evaluate((element) => element.scrollLeft)).toBe(0);
   await expect(page.getByRole('button', { name: story.row.pause })).toBeHidden();
+  expect(await framesInASecond()).toBeLessThan(5);
 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(framesInASecond).toBeGreaterThan(5);
+  await page.evaluate(() => { scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }); });
+  await expect(row).not.toBeInViewport();
+  expect(await framesInASecond()).toBeLessThan(5);
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
   expect(await row.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
   await expect(page.getByRole('button', { name: story.row.pause })).toBeHidden();
   await expect(page.getByAltText('Illustrated portrait of Morgan')).toBeVisible();
+  expect(await framesInASecond()).toBeLessThan(5);
 });
