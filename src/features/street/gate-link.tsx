@@ -6,33 +6,62 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { still } from '@/ui/motion';
 import { gate } from './gate.css';
 
-const SWING = 450;
+/** The page is asked for here, and dissolves in while the view is still moving. */
+const ASK = 700;
+const ARRIVE = 850;
+const LEAVE = 700;
 
-/** Swings the leaves open and moves the view in. The drift after that keeps going until the page is there. */
-function walkIn(link: HTMLElement, street: Element) {
+/** The gate last walked into. It is forgotten on a reload, so only a real way back zooms out. */
+let inside = '';
+
+/** Moves the view between the whole street, 0, and the light in the doorway, 1. */
+function camera(link: HTMLElement, street: Element) {
   const box = link.getBoundingClientRect();
   const x = box.left + box.width / 2;
   const y = box.top + box.height / 2;
   const { left, top } = street.getBoundingClientRect();
   // The posts stay in view, so a slow page never leaves the screen blank.
-  const zoom = Math.min((1.3 * innerHeight) / box.height, (1.1 * innerWidth) / box.width);
-  const move = (scale: number) => `translate(${innerWidth / 2 - x}px, ${innerHeight / 2 - y}px) scale(${scale})`;
+  const zoom = Math.max(2, (0.9 * innerWidth) / box.width);
+  return {
+    // Twice: a single value would be the end only, and the view would start from the middle of the street.
+    transformOrigin: Array<string>(2).fill(`${x - left}px ${y - top}px`),
+    // Each step multiplies the size, so the speed looks even all the way in.
+    at: (k: number) => `translate(${(innerWidth / 2 - x) * k}px, ${(innerHeight / 2 - y) * k}px) scale(${zoom ** k})`,
+  };
+}
 
+const steps = Array.from({ length: 21 }, (_, i) => i / 20);
+
+/** Swings the leaves open and moves the view in. The drift after that keeps going until the page is there. */
+function walkIn(link: HTMLElement, street: Element) {
+  const { transformOrigin, at } = camera(link, street);
   link.dataset.open = '';
   const walk = street.animate(
-    {
-      transformOrigin: `${x - left}px ${y - top}px`,
-      transform: ['none', move(zoom), move(zoom * 1.2)],
-      offset: [0, SWING / 10_000, 1],
-      easing: ['ease-in', 'linear'],
-    },
-    { duration: 10_000, fill: 'forwards' },
+    { transformOrigin, transform: steps.map(at) },
+    { duration: ARRIVE, easing: 'cubic-bezier(0.5, 0, 0.3, 1)', fill: 'forwards' },
+  );
+  const drift = street.animate(
+    { transformOrigin, transform: [at(1), at(1.05)] },
+    { delay: ARRIVE, duration: 10_000, fill: 'forwards' },
   );
   // A browser may keep this page and show it again on the way back. It must not still be zoomed in.
   addEventListener('pagehide', () => {
     walk.cancel();
+    drift.cancel();
     delete link.dataset.open;
   }, { once: true });
+}
+
+/** The same way back: the view moves out while the leaves close. */
+function walkOut(link: HTMLElement, street: Element) {
+  const { transformOrigin, at } = camera(link, street);
+  const leaves = () => link.getAnimations({ subtree: true });
+  // Wide open before the first picture, then closing for as long as the view moves.
+  link.dataset.open = '';
+  leaves().forEach((swing) => { swing.finish(); });
+  delete link.dataset.open;
+  leaves().forEach((swing) => { swing.effect?.updateTiming({ duration: LEAVE }); });
+  street.animate({ transformOrigin, transform: steps.map(at).reverse() }, { duration: LEAVE, easing: 'ease-out' });
 }
 
 export function GateLink({ href, children }: { href: string; children: ReactNode }) {
@@ -41,7 +70,12 @@ export function GateLink({ href, children }: { href: string; children: ReactNode
 
   useEffect(() => {
     // Set below. Only the way back has it, so other visits start at the top.
-    if ((history.state as { gate?: string } | null)?.gate === href) ref.current?.focus();
+    if ((history.state as { gate?: string } | null)?.gate !== href) return;
+    const link = ref.current;
+    const street = link?.closest('[data-street]');
+    link?.focus();
+    if (link && street && inside === href && !matchMedia(still).matches) walkOut(link, street);
+    inside = '';
   }, [href]);
 
   return (
@@ -58,8 +92,13 @@ export function GateLink({ href, children }: { href: string; children: ReactNode
         event.preventDefault();
         if (link.dataset.open === '') return;
         walkIn(link, street);
-        // Unless the visitor has gone somewhere else in the meantime.
-        setTimeout(() => { if (street.isConnected) router.push(href); }, SWING);
+        setTimeout(() => {
+          // The visitor has gone somewhere else in the meantime.
+          if (!street.isConnected) return;
+          inside = href;
+          // The page dissolves in for this type only. See its page.tsx and global.css.ts.
+          router.push(href, { transitionTypes: ['walk'] });
+        }, ASK);
       }}
     >
       {children}

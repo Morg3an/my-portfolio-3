@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { ViewTransition } from 'react';
 import { projects } from '@/content/projects';
 import { CaseStudy } from '@/features/case-study/case-study';
 
@@ -23,5 +24,10 @@ export default async function CaseStudyPage({ params }: Props) {
   // After the last project comes the first again.
   const next = projects[(at + 1) % projects.length];
   if (!project || !next) notFound();
-  return <CaseStudy project={project} next={next} />;
+  // Dissolves in after a walk through a gate. Any other way here changes the page at once.
+  return (
+    <ViewTransition default="none" enter={{ walk: 'auto', default: 'none' }}>
+      <CaseStudy project={project} next={next} />
+    </ViewTransition>
+  );
 }

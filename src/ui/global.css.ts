@@ -26,5 +26,6 @@ globalStyle('button', { font: 'inherit' });
 globalStyle('a', { color: 'inherit', textUnderlineOffset: '0.2em' });
 globalStyle('a:hover', { textDecorationThickness: '0.15em' });
 globalStyle(':focus-visible', { outline: `3px solid ${colour.text}`, outlineOffset: 3 });
-// Only the theme button starts one of these.
+// The theme button starts one of these, and walking through a gate.
 globalStyle('::view-transition-old(root), ::view-transition-new(root)', { animationDuration: '600ms' });
+globalStyle(':root:active-view-transition-type(walk)::view-transition-group(*), :root:active-view-transition-type(walk)::view-transition-old(*), :root:active-view-transition-type(walk)::view-transition-new(*)', { animationDuration: '300ms' });

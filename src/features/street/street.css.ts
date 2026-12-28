@@ -91,7 +91,7 @@ export const headline = style({
   // It only takes focus after the opening, to tell a screen reader where it is.
   ':focus': { outline: 'none' },
 });
-export const intro = style([lead, { maxWidth: '50ch' }]);
+export const intro = style([lead, { selectors: { '&&': { maxWidth: '50ch' } } }]);
 export const lookingFor = style([prose, { fontWeight: 700 }]);
 
 /** The compound wall with its coping, standing on red soil. */

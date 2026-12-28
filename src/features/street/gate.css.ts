@@ -9,6 +9,10 @@ const angle = createVar();
 const shade = createVar();
 const seam = createVar();
 const time = createVar();
+const wait = createVar();
+
+/** Set by welcome.tsx, when the visitor reaches the contact section. */
+const welcome = ':root[data-theme="night"] [data-welcome]';
 
 const cracked = {
   vars: { [angle]: '24deg', [shade]: '0.13' },
@@ -17,7 +21,7 @@ const cracked = {
 };
 
 export const gate = style({
-  vars: { [angle]: '0deg', [shade]: '0', [seam]: '0', [time]: '200ms' },
+  vars: { [angle]: '0deg', [shade]: '0', [seam]: '0', [time]: '200ms', [wait]: '0s' },
   position: 'relative',
   display: 'grid',
   gridTemplateRows: `1fr ${px(384)} ${soil}`,
@@ -44,7 +48,15 @@ export const gate = style({
     pointerEvents: 'none',
   },
   selectors: {
-    '&[data-open]': { vars: { [angle]: '110deg', [shade]: '0.3', [time]: '450ms' } },
+    [`${welcome} &`]: {
+      vars: { [angle]: '38deg', [shade]: '0.2', [time]: '1s' },
+      '@media': { [still]: { vars: { [angle]: '0deg', [shade]: '0', [seam]: '1' } } },
+    },
+    // One after another.
+    ...Object.fromEntries([2, 3, 4, 5].map((nth) => [
+      `${welcome} li:nth-child(${nth}) > &`, { vars: { [wait]: `${(nth - 1) * 0.22}s` } },
+    ])),
+    '&&&&&[data-open]': { vars: { [angle]: '112deg', [shade]: '0.3', [time]: '700ms', [wait]: '0s' } },
     ':root:not([data-theme="night"]) &::before': { display: 'none' },
   },
 });
@@ -83,14 +95,14 @@ export const frame = style({
 const leaf = style({
   position: 'relative',
   height: px(384),
-  transition: `transform ${time} ease-out`,
+  transition: `transform ${time} ease-out ${wait}`,
   '::after': {
     content: '',
     position: 'absolute',
     inset: 0,
     background: '#000',
     opacity: shade,
-    transition: `opacity ${time} ease-out`,
+    transition: `opacity ${time} ease-out ${wait}`,
   },
   selectors: { ':root[data-theme="night"] &': { filter: 'brightness(0.55)' } },
 });
