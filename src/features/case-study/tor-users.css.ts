@@ -70,7 +70,8 @@ const countUp = keyframes({ from: { vars: { [counted]: '0' }, opacity: 1 }, to: 
 export const count = style({
   position: 'relative',
   '::after': {
-    content: `counter(times)`,
+    // The empty text keeps the count away from screen readers. Older browsers take the first line.
+    content: ['counter(times)', 'counter(times) / ""'],
     counterReset: `times ${counted}`,
     position: 'absolute',
     right: 0,
