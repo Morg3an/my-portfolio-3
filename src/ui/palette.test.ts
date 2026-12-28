@@ -24,10 +24,14 @@ const pairs = [
     [`${theme}: text on page`, c.text, c.page],
     [`${theme}: text on panel`, c.text, c.panel],
     [`${theme}: text on sky`, c.skyText, c.sky],
+    // The menu stands on the page's colour on every page but the home page.
+    [`${theme}: menu on page`, c.skyText, c.page],
     [`${theme}: white on ground`, WHITE, c.ground],
     [`${theme}: button`, c.buttonText, c.button],
   ]),
   ...Object.entries(GATES).map(([slug, gate]) => [`white on ${slug}`, WHITE, gate.steel]),
+  ['day: turned away', GATES['censorship-monitor'].steel, PALETTES.day.panel],
+  ['night: turned away', GATES['censorship-monitor'].ironwork, PALETTES.night.panel],
 ] as [string, string, string][];
 
 test.each(pairs)('%s passes 4.5:1', (_name, text, background) => {
