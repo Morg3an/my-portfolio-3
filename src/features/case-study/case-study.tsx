@@ -2,10 +2,10 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Project } from '@/content/types';
 import { GateDrawing, Leaves } from '@/drawings/gates';
-import { heading, lead, prose, section, title } from '@/ui/shared.css';
+import { heading, prose, section, title } from '@/ui/shared.css';
 import { Requests } from './requests';
 import { TorUsers } from './tor-users';
-import { content, facts, layout, list, parts, strip } from './case-study.css';
+import { content, facts, intro, layout, list, parts, strip } from './case-study.css';
 
 const figures: Partial<Record<Project['slug'], ReactNode>> = {
   'soloist-hub': <Requests />,
@@ -31,7 +31,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
       <article className={content}>
         <div className={section}>
           <h1 className={title}>{project.name}</h1>
-          <p className={lead}>{project.lead}</p>
+          <p className={intro}>{project.lead}</p>
         </div>
         <dl className={facts}>
           <div><dt><strong>Built with</strong></dt><dd>{project.builtWith.join(', ')}</dd></div>

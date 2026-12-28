@@ -10,7 +10,8 @@ export const requests = {
 
 export const torUsers = {
   title: 'Tor users on 29 October 2026, compared with the level before',
-  kenya: { name: 'Kenya', times: 19, text: '19 times' },
-  world: { name: 'Whole world', times: 21, text: '21 times' },
+  kenya: { name: 'Kenya', times: 19 },
+  world: { name: 'Whole world', times: 21 },
+  unit: 'times',
   compare: 'Compare with the world',
 };

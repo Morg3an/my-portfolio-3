@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { page } from '@/ui/shared.css';
-import { colour, space, wide } from '@/ui/tokens.css';
+import { lead, page } from '@/ui/shared.css';
+import { colour, size, space, wide } from '@/ui/tokens.css';
 
 export const layout = style({
   display: 'grid',
@@ -21,13 +21,20 @@ export const content = style([
   {
     '@media': {
       [wide]: {
-        gridTemplateColumns: 'minmax(0, 1fr) 16rem',
-        columnGap: space.xl,
-        paddingLeft: 'clamp(1rem, 5.2vw, 6.25rem)',
+        selectors: {
+          // Doubled, so it wins over `page` in whichever order the two files load. The dev server turns them round.
+          '&&': {
+            gridTemplateColumns: 'minmax(0, 1fr) 16rem',
+            columnGap: space.xl,
+            paddingLeft: 'clamp(1rem, 5.2vw, 6.25rem)',
+          },
+        },
       },
     },
   },
 ]);
+
+export const intro = style([lead, { selectors: { '&&': { fontSize: `clamp(${size.lead}, 1.8vw, 2.2rem)` } } }]);
 
 export const facts = style({
   display: 'grid',

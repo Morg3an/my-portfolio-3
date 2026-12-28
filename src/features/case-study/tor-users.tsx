@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { torUsers } from '@/content/figures';
 import { figure } from './case-study.css';
-import { bar, chart, compare, row, track, value } from './tor-users.css';
+import { bar, chart, compare, count, row, track, value } from './tor-users.css';
 
 const { kenya, world } = torUsers;
 
@@ -16,10 +16,10 @@ export function TorUsers() {
         {[kenya, world].map((place) => (
           <div key={place.name} className={row} hidden={place === world && !compared}>
             <dt><strong>{place.name}</strong></dt>
-            <dd className={track}>
+            <dd className={place === world ? track.world : track.kenya}>
               {/* Every bar starts at zero, and the longest one fills the room that the words leave. */}
-              <span className={place === world ? bar.world : bar.kenya} style={{ width: `calc((100% - 8.5rem) * ${place.times / world.times})` }} />
-              <span className={value}>{place.text}</span>
+              <span className={place === world ? bar.world : bar.kenya} />
+              <span className={value}><span className={count}>{place.times}</span> {torUsers.unit}</span>
             </dd>
           </div>
         ))}

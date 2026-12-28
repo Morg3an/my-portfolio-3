@@ -21,7 +21,7 @@ export const page = style({
   padding: `${space.l} ${gutter} ${space.xl}`,
 });
 
-export const section = style({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space.s });
+export const section = style({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignContent: 'start', gap: space.s });
 
 export const title = style({ fontSize: size.title });
 export const heading = style({ fontSize: size.heading });
