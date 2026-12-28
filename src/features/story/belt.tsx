@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-import { still } from '@/ui/motion';
+import { wide } from '@/ui/tokens.css';
 import { belt, pause } from './story.css';
 
 /** Pixels a second. */
@@ -28,16 +28,18 @@ export function Belt({ words, children }: { words: { pause: string; play: string
   useEffect(() => {
     const row = ref.current;
     if (!row || !playing) return;
-    const reduced = matchMedia(still);
-    let at = row.scrollLeft;
+    const canMove = matchMedia(`${wide} and (prefers-reduced-motion: no-preference)`);
+    let inView = false;
+    let frame = 0;
+    let at = 0;
     let direction = 1;
-    let last = performance.now();
-    let restUntil = last + REST;
+    let last = 0;
+    let restUntil = 0;
 
     const step = (now: number) => {
       // Somewhere else than we left it: the visitor used the slider, a swipe or the arrow keys.
       const moved = Math.abs(row.scrollLeft - at) > 1;
-      if (moved || reduced.matches || row.matches(':hover, :focus-visible')) {
+      if (moved || row.matches(':hover, :focus-visible')) {
         at = row.scrollLeft;
         restUntil = now + REST;
       } else if (now > restUntil) {
@@ -51,8 +53,26 @@ export function Belt({ words, children }: { words: { pause: string; play: string
       last = now;
       frame = requestAnimationFrame(step);
     };
-    let frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
+    // No frames at all while there is nothing to move or nobody to see it.
+    const update = () => {
+      cancelAnimationFrame(frame);
+      if (!inView || !canMove.matches) return;
+      at = row.scrollLeft;
+      last = performance.now();
+      restUntil = last + REST;
+      frame = requestAnimationFrame(step);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      inView = entries.at(-1)?.isIntersecting ?? false;
+      update();
+    });
+    observer.observe(row);
+    canMove.addEventListener('change', update);
+    return () => {
+      observer.disconnect();
+      canMove.removeEventListener('change', update);
+      cancelAnimationFrame(frame);
+    };
   }, [playing]);
 
   return (
