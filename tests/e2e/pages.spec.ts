@@ -4,7 +4,7 @@ import { projects } from '../../src/content/projects';
 
 // Written out in full, not imported, so a change to the policy has to be made twice on purpose.
 const CSP =
-  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
 const PAGES = ['/', '/work', '/story', '/summary', '/writing', ...projects.map(({ slug }) => `/work/${slug}`)];
 const MISSING = ['/no-such-page', '/work/no-such-project'];
@@ -63,4 +63,29 @@ test('every link inside the site opens a real page', async ({ page, request }) =
   }
   expect([...links]).toEqual(expect.arrayContaining(PAGES));
   for (const link of links) expect((await request.get(link)).status(), link).toBe(200);
+});
+
+test('every page has its own title, description, address and share picture', async ({ page, request, baseURL }) => {
+  const seen = new Set<string>();
+  for (const path of PAGES) {
+    await page.goto(path);
+    const content = (name: string) => page.locator(`meta[property="${name}"], meta[name="${name}"]`).getAttribute('content');
+    for (const text of [await page.title(), (await content('description')) ?? '']) {
+      expect(text, path).not.toBe('');
+      expect(seen, path).not.toContain(text);
+      seen.add(text);
+    }
+    expect(await content('og:title')).toBe(await page.title());
+    const address = `${baseURL}${path === '/' ? '' : path}`;
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', address);
+    expect(await content('og:url')).toBe(address);
+    expect(await content('og:image:width')).toBe('1200');
+    expect(await content('og:image:height')).toBe('630');
+    const picture = await request.get((await content('og:image')) ?? '');
+    expect((await picture.body()).length).toBeLessThan(300_000);
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap.match(/<loc>/g)).toHaveLength(PAGES.length);
+  for (const path of PAGES) expect(sitemap).toContain(`<loc>${baseURL}${path === '/' ? '' : path}</loc>`);
+  expect(await (await request.get('/robots.txt')).text()).toContain(`${baseURL}/sitemap.xml`);
 });
