@@ -45,6 +45,8 @@ Who decided: **M** is Morgan. **P** was proposed while writing these docs and st
 | 37 | 2026-12-28 | Walking through a gate takes about 1 second, not 600 ms | Closer to the video, without its 2 seconds for every project | M |
 | 38 | 2026-12-28 | At night the gates open at the contact section, and the form stays | The video's ending, without losing the headline or the form | M |
 | 39 | 2026-12-28 | No animation library, and Next.js stays | The video is HTML, CSS and SVG too, so a library adds weight and no likeness | M |
+| 40 | 2026-12-28 | The story row drifts by itself, and the wheel scrolls the page | Nobody should have to go through the row to get down the page | M |
+| 41 | 2026-12-28 | The slider is the browser's own scroll bar, in soil red | Dragging, touch and keys come with it, and it needs no code | M |
 
 ## Open
 

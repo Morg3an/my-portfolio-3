@@ -59,10 +59,11 @@ Sizes: body 18 px, lead 22 px, headline `clamp(2.25rem, 5vw, 5.25rem)`, page tit
 | Going back to the street | The view moves out of the gate while its leaves close | 700 ms |
 | Reaching the contact section at night | The five gates open to 38°, one after another | 1 s each, 220 ms apart |
 | A figure on a case study | Plays once: two requests at a gate, or a bar that grows while its number counts up | 5 s, 1.2 s |
+| The row on the story page | Drifts to the end and back. Rests while the mouse or keyboard is on it, and 3 s after it was used | 40 px a second |
 | Clicking the headlight | See below | 500 ms |
 | Day to night | Colours fade, lamps come on | 600 ms |
 
-Animate only `transform`, `translate` and `opacity`, apart from the counting number. Nothing else on the site moves by itself: no fade-ins on scroll and no floating shapes.
+Animate only `transform`, `translate` and `opacity`, apart from the counting number and the story row, which really scrolls. Nothing else on the site moves by itself: no fade-ins on scroll and no floating shapes.
 
 **Reduced motion:** no swinging, zooming or driving. States change at once. Gates still show that they are focused, with the outline and the light behind them.
 
@@ -104,7 +105,7 @@ Rules:
 
 - White page, a strip of the opened gate down the left side on wide screens, title, one-sentence lead, facts at the side, then the four parts.
 - On a phone, the gate strip becomes a band across the top.
-- The story page is a row of drawings standing on a line of red soil. It scrolls sideways on wide screens and becomes a normal column on a phone. The portrait stands in its own gate at the start.
+- The story page is a row of drawings standing on a line of red soil. On wide screens it drifts sideways, with a red slider under it and a pause button. The mouse wheel scrolls the page, never the row. On a phone it is a normal column. The portrait stands in its own gate at the start.
 
 ## Accessibility floor
 

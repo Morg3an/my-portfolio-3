@@ -28,6 +28,7 @@ Small on purpose. Test what can break without anyone noticing.
 - Every page has its own title, description, address and share picture.
 - No request goes to another site.
 - The home page doesn't jump on a phone while it loads.
+- The story row drifts, rests while it is used, stops with its button, and never takes the mouse wheel.
 - The summary prints on one A4 page.
 - The home page works at 320 px wide with no sideways scrolling of the whole page.
 

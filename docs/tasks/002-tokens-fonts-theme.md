@@ -24,7 +24,7 @@ Every colour and font comes from one place, and the site knows whether it is day
 
 ## Notes
 
-- The inline script is the one place where `dangerouslySetInnerHTML` is allowed
+- `dangerouslySetInnerHTML` is allowed for the inline script. The one other place is the search data in `src/app/person-data.tsx`, added in task 016
 - Night starts at 18:30, which is close to sunset in Nairobi all year
 
 ## Handover

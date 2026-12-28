@@ -20,7 +20,7 @@ Do one task per session. If you find other work, add it to "Found along the way"
 3. **Never invent a fact about Morgan.** Every claim, number, date and skill must be in `docs/content.md` or `docs/copy/`. If a page needs something that isn't there, ask. Do not round up, add adjectives or fill a gap.
 4. **Nothing private in the repo, not even for one commit.** No phone number, no referee's name or number, no `.env` file. Git history keeps what you delete.
 5. **All source is TypeScript.** No `.js`, `.jsx`, `.css` or `.scss` files. Styles go in `*.css.ts`. JSON is only for package and tool config that requires it.
-6. **No `any`, `@ts-ignore`, non-null `!`, `dangerouslySetInnerHTML` or `innerHTML`.** One exception: the small theme script in task 002.
+6. **No `any`, `@ts-ignore`, non-null `!`, `dangerouslySetInnerHTML` or `innerHTML`.** Two exceptions for `dangerouslySetInnerHTML`: the theme script in `src/ui/theme-script.tsx` and the search data in `src/app/person-data.tsx`.
 7. **Nothing loads from another site.** No analytics, trackers, embeds, font services or outside images. The only outside request is the contact form, when a visitor sends it.
 8. **No new runtime dependency without asking.** Say what it does, its size, and what it would take to write it ourselves.
 9. **The site works without the show.** Every page must be readable, and every gate must be a working link, with JavaScript off, by keyboard, and with reduced motion on.
