@@ -19,7 +19,6 @@ globalStyle('h1, h2, h3, p, ul, ol, dl, dd', { margin: 0 });
 globalStyle('h1, h2, h3', {
   fontFamily: font.display,
   fontWeight: 800,
-  fontStretch: '112%',
   letterSpacing: '-0.01em',
   lineHeight: 1.1,
 });

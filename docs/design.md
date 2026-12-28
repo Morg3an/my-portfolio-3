@@ -34,10 +34,10 @@ Each project's colour is reused on its own page and nowhere else.
 
 | Use | Face | Notes |
 |---|---|---|
-| Headlines, signs, gate names | Anybody, weight 800, width 112% | Variable font, one file. Square curves, like letters cut from steel plate |
+| Headlines, signs, gate names | Anybody, weight 800, width 112% | One file with only this weight and width. Square curves, like letters cut from steel plate |
 | Everything else | Atkinson Hyperlegible Next, 400 and 700 | Drawn for people with low vision |
 
-Self-host both with `next/font/local`. The files and their licences are in `_reference/prototype/fonts/`.
+Self-host both with `next/font/local`. The original files and their licences are in `_reference/prototype/fonts/`. `anybody.woff2` is cut from the variable original with fontTools: `fonttools varLib.instancer anybody-latin-standard-normal.woff2 wght=800 wdth=112`, saved as WOFF2. Another weight or width needs a new cut.
 
 Sizes: body 18 px, lead 22 px, headline `clamp(2.25rem, 5vw, 5.25rem)`, page title `clamp(2.25rem, 4.5vw, 4.5rem)`. Lines of reading text stay under 70 characters. No all-caps labels.
 

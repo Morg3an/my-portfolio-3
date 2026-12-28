@@ -2,8 +2,7 @@ import localFont from 'next/font/local';
 
 export const anybody = localFont({
   src: './anybody.woff2',
-  weight: '100 900',
-  declarations: [{ prop: 'font-stretch', value: '50% 150%' }],
+  weight: '800',
   variable: '--font-display',
 });
 

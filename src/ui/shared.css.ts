@@ -56,7 +56,6 @@ globalStyle(`${table} > *`, { padding: `${space.xs} 0`, borderBottom: `2px solid
 export const sign = style({
   fontFamily: font.display,
   fontWeight: 800,
-  fontStretch: '112%',
   letterSpacing: '-0.01em',
   lineHeight: 1.2,
 });
