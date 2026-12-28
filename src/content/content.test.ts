@@ -2,6 +2,7 @@ import { globSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { certificates } from './certificates';
 import { education, experience, skills } from './experience';
+import * as figures from './figures';
 import { projects } from './projects';
 import * as site from './site';
 import { chapters, story } from './story';
@@ -20,7 +21,7 @@ function texts(value: unknown, key = ''): string[] {
   return Object.entries(value as object).flatMap(([name, item]) => texts(item, name));
 }
 
-const all = { ...site, projects, experience, education, skills, certificates, story, chapters };
+const all = { ...site, figures, projects, experience, education, skills, certificates, story, chapters };
 
 test('every fact and sentence is in docs/content.md or docs/copy/, word for word', () => {
   const found = texts(all);

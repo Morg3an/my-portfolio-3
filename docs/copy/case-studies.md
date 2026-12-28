@@ -29,6 +29,7 @@ Every page has the same four parts: the problem, what I decided, what you can ch
 **Not solved.** A web page open on the same computer can still reach Soloist directly. I can't fix that from outside, so the threat model says so.
 
 **Figure (task 015).** Two requests arrive at a gate: "play, with a key" goes through, "play, no key" is turned away.
+In the figure: `A phone I paired`, `Someone on my Wi-Fi`, `Soloist player`, `play, with a key`, `play, no key`, `Turned away`.
 
 *Not affiliated with or endorsed by Spotify.*
 
@@ -58,6 +59,7 @@ Every page has the same four parts: the problem, what I decided, what you can ch
 **Not finished.** The dashboard doesn't show worldwide Tor users yet, so that comparison is still done by hand. It also isn't hosted: you run it yourself.
 
 **Figure (task 015).** Kenya's bar at 19 times. A button, "Compare with the world", adds the second bar at 21 times.
+In the figure: the title `Tor users on 29 October 2026, compared with the level before`, and the bars `Kenya`, `19 times` and `Whole world`, `21 times`.
 
 ---
 

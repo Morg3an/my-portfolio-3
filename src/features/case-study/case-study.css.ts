@@ -1,7 +1,6 @@
-import { style, styleVariants } from '@vanilla-extract/css';
-import { GATES } from '@/ui/palette';
+import { style } from '@vanilla-extract/css';
 import { page } from '@/ui/shared.css';
-import { space, wide } from '@/ui/tokens.css';
+import { colour, space, wide } from '@/ui/tokens.css';
 
 export const layout = style({
   display: 'grid',
@@ -9,13 +8,13 @@ export const layout = style({
   '@media': { [wide]: { gridTemplateColumns: '10vw minmax(0, 1fr)' } },
 });
 
-// Ribbed sheet steel. Task 008 hangs the real gate here.
-const strip = style({
-  minHeight: '4.5rem',
-  backgroundImage: 'repeating-linear-gradient(90deg, rgb(0 0 0 / 0.12) 0 12px, transparent 12px 24px)',
+/** One leaf of the opened gate, down the left side. On a phone it is a band across the top. */
+export const strip = style({
+  display: 'block',
+  width: '100%',
+  height: '4.5rem',
+  '@media': { [wide]: { position: 'sticky', top: 0, height: '100vh' } },
 });
-
-export const strips = styleVariants(GATES, ({ steel }) => [strip, { backgroundColor: steel }]);
 
 export const content = style([
   page,
@@ -35,6 +34,15 @@ export const facts = style({
   gap: space.s,
   alignContent: 'start',
   '@media': { [wide]: { gridColumn: 2, gridRow: '1 / span 2' } },
+  selectors: { '&:has(+ figure)': { gridRow: 1 } },
+});
+
+export const figure = style({
+  gridColumn: '1 / -1',
+  margin: 0,
+  padding: space.m,
+  background: colour.panel,
+  containerType: 'inline-size',
 });
 
 export const parts = style({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space.l });

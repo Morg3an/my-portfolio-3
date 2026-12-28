@@ -1,8 +1,16 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Project } from '@/content/types';
+import { GateDrawing, Leaves } from '@/drawings/gates';
 import { heading, lead, prose, section, title } from '@/ui/shared.css';
-import { content, facts, layout, list, parts, strips } from './case-study.css';
+import { Requests } from './requests';
+import { TorUsers } from './tor-users';
+import { content, facts, layout, list, parts, strip } from './case-study.css';
+
+const figures: Partial<Record<Project['slug'], ReactNode>> = {
+  'soloist-hub': <Requests />,
+  'censorship-monitor': <TorUsers />,
+};
 
 function Part({ name, children }: { name: string; children: ReactNode }) {
   return (
@@ -16,7 +24,10 @@ function Part({ name, children }: { name: string; children: ReactNode }) {
 export function CaseStudy({ project, next }: { project: Project; next: Project }) {
   return (
     <div className={layout}>
-      <div className={strips[project.slug]} />
+      <div>
+        <GateDrawing slug={project.slug} />
+        <Leaves slug={project.slug} show="right" className={strip} />
+      </div>
       <article className={content}>
         <div className={section}>
           <h1 className={title}>{project.name}</h1>
@@ -27,8 +38,8 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
           <div><dt><strong>Status</strong></dt><dd>{project.statusText}</dd></div>
           <div><dt><strong>Code</strong></dt><dd><a href={project.code}>{project.code.replace('https://', '')}</a></dd></div>
         </dl>
+        {figures[project.slug]}
         <div className={parts}>
-          {/* Task 015: the figures for soloist-hub and the censorship monitor go here. */}
           <Part name="The problem"><p>{project.problem}</p></Part>
           <Part name="What I decided">
             <ul className={list}>{project.decisions.map((text) => <li key={text}>{text}</li>)}</ul>
