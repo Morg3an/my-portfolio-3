@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test';
-import { requests, torUsers } from '../../src/content/figures';
+import { doors, requests, torUsers } from '../../src/content/figures';
 import { projects } from '../../src/content/projects';
 import { story } from '../../src/content/story';
 
@@ -91,7 +91,7 @@ test('from the home page, every gate opens its page by mouse and by keyboard', a
 test('Back from a project returns to the same gate', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const gate = page.getByRole('main').getByRole('link', { name: 'localdoor Being built' });
+  const gate = page.getByRole('main').getByRole('link', { name: 'localdoor Released' });
   await gate.click();
   await expect(page).toHaveURL('/work/localdoor');
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
@@ -116,7 +116,7 @@ test('Back from a project returns to the same gate', async ({ page }) => {
 test('Back from another page stays where the visitor was, not at the last gate', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const gate = page.getByRole('main').getByRole('link', { name: 'localdoor Being built' });
+  const gate = page.getByRole('main').getByRole('link', { name: 'localdoor Released' });
   await gate.click();
   await expect(page).toHaveURL('/work/localdoor');
   await page.goBack();
@@ -149,7 +149,7 @@ test('walking in dissolves into the page, and going back zooms out to the same g
     };
   });
   await page.goto('/');
-  await page.getByRole('main').getByRole('link', { name: 'localdoor Being built' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'localdoor Released' }).click();
   await expect(page).toHaveURL('/work/localdoor');
   await expect(page.locator('html')).toHaveAttribute('data-types', 'walk');
   // Notes, in the first picture of the way back, how far the leaf is open and how far the gate is from the middle.
@@ -192,7 +192,7 @@ test('at night the gates open when the visitor reaches the contact section, and 
 test('a gate opens at once with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.getByRole('main').getByRole('link', { name: 'localdoor Being built' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'localdoor Released' }).click();
   expect(await page.locator('[data-street]').evaluateAll((all) => all.flatMap((street) => street.getAnimations()).length)).toBe(0);
   await expect(page).toHaveURL('/work/localdoor');
 });
@@ -216,13 +216,18 @@ test('the comparison with the world comes when it is asked for, by keyboard', as
   }).toBeCloseTo(19 / 21, 2);
 });
 
-test('the two requests are told in words, and end without moving with reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/work/soloist-hub');
-  const figure = page.getByRole('figure', { name: requests.caption });
-  await expect(figure.getByText(requests.turnedAway, { exact: true })).toBeVisible();
-  expect(await figure.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
-});
+for (const { slug, caption, endings } of [
+  { slug: 'soloist-hub', caption: requests.caption, endings: [requests.turnedAway] },
+  { slug: 'localdoor', caption: doors.caption, endings: [doors.open.verdict, doors.shut.verdict, doors.passed.verdict] },
+]) {
+  test(`the figure of ${slug} is told in words, and ends without moving with reduced motion`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/work/${slug}`);
+    const figure = page.getByRole('figure', { name: caption });
+    for (const ending of endings) await expect(figure.getByText(ending, { exact: true })).toBeVisible();
+    expect(await figure.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
+  });
+}
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });

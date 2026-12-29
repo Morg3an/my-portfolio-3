@@ -58,7 +58,7 @@ Sizes: body 18 px, lead 22 px, headline `clamp(2.25rem, 5vw, 5.25rem)`, page tit
 | Opening a gate | Leaves swing to about 110° while the view moves in, then the page dissolves in through the doorway | About 1 second in all |
 | Going back to the street | The view moves out of the gate while its leaves close | 700 ms |
 | Reaching the contact section at night | The five gates open to 38°, one after another | 1 s each, 220 ms apart |
-| A figure on a case study | Plays once: two requests at a gate, or a bar that grows while its number counts up | 5 s, 1.2 s |
+| A figure on a case study | Plays once: two requests at a gate, a knock on three doors, or a bar that grows while its number counts up | 5 s, 5 s, 1.2 s |
 | The row on the story page | Drifts to the end and back. Rests while the mouse or keyboard is on it, and 3 s after it was used | 40 px a second |
 | Clicking the headlight | See below | 500 ms |
 | Day to night | Colours fade, lamps come on | 600 ms |

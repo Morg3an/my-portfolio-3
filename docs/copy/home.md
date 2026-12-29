@@ -23,7 +23,7 @@ Headline: **I build doors, and check who can open them.**
 | soloist-hub | Released |
 | Censorship monitor | First findings published |
 | Isles of N | Being built |
-| localdoor | Being built |
+| localdoor | Released |
 | Ticket exchange | Prototype |
 
 - Label for the small matatu: `Play the opening again`

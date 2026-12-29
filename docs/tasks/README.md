@@ -25,5 +25,6 @@ One file per task, one task per session. The status lives in the task file.
 | [017](017-launch.md) | Checks and launch | every other task |
 | [018](018-match-the-video.md) | Closer to the video | 010, 011, 012, 015 |
 | [019](019-audit-and-story-row.md) | Audit fixes and a moving story row | 017, 018 |
+| [020](020-localdoor-release.md) | localdoor is released | 015 |
 
 New task: copy `TEMPLATE.md`. One goal, one session, a 15-minute review, and points that can be checked by running or looking at something.

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Project } from '@/content/types';
 import { GateDrawing, Leaves } from '@/drawings/gates';
 import { heading, prose, section, title } from '@/ui/shared.css';
+import { Doors } from './doors';
 import { Requests } from './requests';
 import { TorUsers } from './tor-users';
 import { content, facts, intro, layout, list, parts, strip } from './case-study.css';
@@ -10,6 +11,7 @@ import { content, facts, intro, layout, list, parts, strip } from './case-study.
 const figures: Partial<Record<Project['slug'], ReactNode>> = {
   'soloist-hub': <Requests />,
   'censorship-monitor': <TorUsers />,
+  localdoor: <Doors />,
 };
 
 function Part({ name, children }: { name: string; children: ReactNode }) {

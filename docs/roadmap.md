@@ -18,6 +18,6 @@ The plain site comes before the street, so there is something worth sharing earl
 
 - The opening follows Nairobi time: at night, the click opens the street in the dark
 - A dusk stage between day and night
-- Case study updates: a playable link for Isles of N, a localdoor release, a load-test result for the ticket exchange
+- Case study updates: a playable link for Isles of N, a load-test result for the ticket exchange
 - Morgan's LinkedIn posts on the writing page
 - A custom domain, if he wants one

@@ -15,7 +15,7 @@ Buttons: `Download CV`, `Email Morgan`
 | soloist-hub | A secure gateway for Spotify's Soloist player. Released. |
 | Censorship monitor | 1,256,971 measurements across 51 Kenyan networks, with a published article. |
 | Isles of N | A browser game that teaches data structures. Being built. |
-| localdoor | Finds local apps that a website could reach. Being built. |
+| localdoor | Finds local apps that a website could reach. Released. |
 | Ticket exchange | Designed so that one seat never sells twice. Prototype. |
 
 ## Then

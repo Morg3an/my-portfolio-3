@@ -103,11 +103,11 @@ export const projects: Project[] = [
     slug: 'localdoor',
     name: 'localdoor',
     sign: 'localdoor',
-    statusShort: 'Being built',
-    statusText: 'Being built',
+    statusShort: 'Released',
+    statusText: 'Released, v0.1.0',
     builtWith: ['Go'],
     code: 'https://github.com/Morg3an/localdoor',
-    summary: 'Finds local apps that a website could reach. Being built.',
+    summary: 'Finds local apps that a website could reach. Released.',
     lead: 'One command that tells you which local apps a website could reach.',
     problem:
       'Developers run small servers on their own machines and assume nobody else can touch them. Some of those servers will answer any web page that asks. soloist-hub taught me to worry about this.',
@@ -119,11 +119,16 @@ export const projects: Project[] = [
     ],
     checks: [
       { text: 'The spec', href: 'https://github.com/Morg3an/localdoor/blob/main/docs/spec.md' },
-      { text: '23 tests, and working HTTP checks' },
+      {
+        text: 'A signed first release',
+        href: 'https://github.com/Morg3an/localdoor/releases',
+        rest: ', for Linux on x86_64 and arm64',
+      },
+      { text: '54 Go tests' },
     ],
     unfinished: {
-      heading: 'Not finished',
-      text: "WebSocket checks and the first release are next. For now it's Linux only.",
+      heading: 'Not solved',
+      text: "It is not proof of safety. It tests the front page and five common WebSocket paths, so it can miss a gap elsewhere. It's Linux only.",
     },
   },
   {

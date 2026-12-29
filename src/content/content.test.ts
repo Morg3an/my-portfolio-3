@@ -31,7 +31,7 @@ test('every fact and sentence is in docs/content.md or docs/copy/, word for word
 
 test('a sentence that continues after a link matches too', () => {
   const rests = [...projects.flatMap((project) => project.checks), site.olderPortfolios].flatMap(({ rest }) => rest ?? []);
-  expect(rests).toHaveLength(3);
+  expect(rests).toHaveLength(4);
   expect(rests.filter((rest) => !docs.includes(rest))).toEqual([]);
 });
 

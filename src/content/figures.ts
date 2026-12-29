@@ -8,6 +8,15 @@ export const requests = {
   turnedAway: 'Turned away',
 };
 
+export const doors = {
+  caption:
+    "localdoor visits three doors. A dev server's door swings open: only the browser's prompt protects it. An app that checks who asks stays shut, with no gap found. A database is left alone, and not checked.",
+  tool: 'localdoor',
+  open: { name: 'A dev server', verdict: "Only the browser's prompt protects this" },
+  shut: { name: 'An app that checks who asks', verdict: 'No gap found' },
+  passed: { name: 'A database', verdict: 'Not checked' },
+};
+
 export const torUsers = {
   title: 'Tor users on 29 October 2026, compared with the level before',
   kenya: { name: 'Kenya', times: 19 },

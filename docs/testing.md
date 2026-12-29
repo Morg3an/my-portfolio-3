@@ -24,7 +24,7 @@ Small on purpose. Test what can break without anyone noticing.
 - Back returns to the same gate, also after Forward. A second click during the walk changes nothing, and a reload stays where the visitor is.
 - The street still comes when the opening's files can't be loaded.
 - The contact form really sends its spam box, keeps the text when sending fails or is slow, doesn't say "not sent" when it can't know, takes no new words while it sends, refuses only spaces, and announces the result. The tests answer the request themselves and never send a real message.
-- Both figures work by keyboard, with reduced motion and with JavaScript off.
+- All three figures work by keyboard, with reduced motion and with JavaScript off.
 - Every page has its own title, description, address and share picture.
 - No request goes to another site.
 - The home page doesn't jump on a phone while it loads.
