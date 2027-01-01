@@ -33,9 +33,10 @@ Languages: English and Swahili (fluent), German (beginner).
 | Isles of N | Being built | A browser game that teaches data structures and algorithms. 400 tests. Learners' code runs in a sandbox on their own device. The map is online at https://isles-of-n.vercel.app/map | That it has lessons to play yet, or players |
 | localdoor | Released, v0.2.0 | Go. Releases v0.1.0 on 29 December 2026 and v0.2.0 on 1 January 2027, signed, for Linux on x86_64 and arm64. Five checks, HTTP and WebSocket. `localdoor guide` walks through the results. 75 Go tests, and two fuzz tests that aren't counted | That a clean report means an app is safe. It tests `/` and five common WebSocket paths |
 | Ticket exchange | Prototype | C#, .NET 8, Redis Streams, PostgreSQL, React. Three layers against double booking. "Designed for" heavy demand | Any number as achieved, 100,000 included. The repo has load-test scripts and no saved results |
+| WeatherWise | Earlier work | Next.js website and a small Laravel API. Current weather and a five-day forecast. Started in 2025, both audited in December 2026 | PHP or Laravel as a skill. That the website has automated tests |
 | Pizza delivery API | Earlier work | Node.js, no outside libraries. Started in 2024. In December 2026: path traversal blocked, scrypt passwords, 1 MB request cap, 20 tests | |
 
-Repos: `soloist-hub`, `grpc-telemetry-monorepo` (the monitor), `isles-of-n`, `localdoor`, `high-throughput-ticket-exchange`, `api-pizza-delivery`, `parent-teacher-comm-app`, `10-js-projects`, all under https://github.com/Morg3an.
+Repos: `soloist-hub`, `grpc-telemetry-monorepo` (the monitor), `isles-of-n`, `localdoor`, `high-throughput-ticket-exchange`, `api-pizza-delivery`, `parent-teacher-comm-app`, `10-js-projects`, `weather-wise`, `weather-wise-api`, all under https://github.com/Morg3an.
 
 Test counts and statuses go stale. Check each repo again in task 017.
 

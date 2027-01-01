@@ -10,6 +10,10 @@ The five, in gate order, then:
 
 ## Earlier work
 
+**WeatherWise**, started in 2025
+
+> A website that shows the current weather and a five-day forecast for a city or for where you are. It uses Next.js, with a small Laravel API that keeps the weather key out of the browser. In December 2026 I audited both and wrote down what was wrong and how I fixed it. [Code](https://github.com/Morg3an/weather-wise)
+
 **Pizza delivery API**, started in 2024
 
 > I came back to this one in December 2026 to see it with fresh eyes. I blocked path traversal, moved the passwords to scrypt, capped request sizes and added 20 tests. It still uses no outside libraries. [Code](https://github.com/Morg3an/api-pizza-delivery)

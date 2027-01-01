@@ -59,6 +59,12 @@ export const work = {
 
 export const earlierWork: EarlierWork[] = [
   {
+    name: 'WeatherWise',
+    when: 'started in 2025',
+    text: 'A website that shows the current weather and a five-day forecast for a city or for where you are. It uses Next.js, with a small Laravel API that keeps the weather key out of the browser. In December 2026 I audited both and wrote down what was wrong and how I fixed it.',
+    code: { text: 'Code', href: 'https://github.com/Morg3an/weather-wise' },
+  },
+  {
     name: 'Pizza delivery API',
     when: 'started in 2024',
     text: 'I came back to this one in December 2026 to see it with fresh eyes. I blocked path traversal, moved the passwords to scrypt, capped request sizes and added 20 tests. It still uses no outside libraries.',
