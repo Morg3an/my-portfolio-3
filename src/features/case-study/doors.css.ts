@@ -1,8 +1,8 @@
 import { createVar, keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { GATES, WHITE } from '@/ui/palette';
+import { motion } from '@/ui/motion';
 import { colour, space } from '@/ui/tokens.css';
 
-const moving = '(prefers-reduced-motion: no-preference)';
 /** Room for the doors side by side. Below this they stand in rows. */
 const across = '(min-width: 40rem)';
 
@@ -57,7 +57,7 @@ const knock = keyframes({
   '13%, 17%, 39%, 43%': { transform: 'translateY(0.6rem)' },
 });
 
-export const chip = style({
+export const chip = style([{
   zIndex: 1,
   justifySelf: 'start',
   alignSelf: 'center',
@@ -66,8 +66,7 @@ export const chip = style({
   color: WHITE,
   fontWeight: 700,
   '@container': { [across]: { gridColumn: '1 / -1', justifySelf: 'center' } },
-  '@media': { [moving]: { animation: `${round} 5s ${inOut} ${START}s, ${knock} 5s ${START}s` } },
-});
+}, motion('on', { animation: `${round} 5s ${inOut} ${START}s, ${knock} 5s ${START}s` })]);
 
 export const door = style({
   display: 'grid',
@@ -93,14 +92,13 @@ export const leaf = styleVariants({
   open: [leafBase, {
     transform: 'rotateY(62deg)',
     transformOrigin: 'left',
-    '@media': { [moving]: { animation: `${swing} .6s ${inOut} ${START + 1.2}s backwards` } },
-  }],
+  }, motion('on', { animation: `${swing} .6s ${inOut} ${START + 1.2}s backwards` })],
   shut: [leafBase],
   passed: [leafBase],
 });
 
 const appear = keyframes({ from: { opacity: 0 } });
 // Each verdict comes when the visitor turns away from the door.
-export const verdict = styleVariants({ open: 1.5, shut: 2.5, passed: 3.7 }, (after) => ({
-  '@media': { [moving]: { animation: `${appear} .3s ${START + after}s backwards` } },
-}));
+export const verdict = styleVariants({ open: 1.5, shut: 2.5, passed: 3.7 }, (after) => [
+  motion('on', { animation: `${appear} .3s ${START + after}s backwards` }),
+]);

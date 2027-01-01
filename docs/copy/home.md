@@ -8,6 +8,7 @@
 
 - Hint beside the headlight: `Click the headlight` (on touch screens: `Tap the headlight`)
 - Buttons: `Sound off` / `Sound on`, and `Skip`
+- When motion is off: `Turn motion on`, which plays the opening from the start
 - Label for the headlight button: `Drive into the portfolio`
 
 ## Street
@@ -43,6 +44,10 @@ Form (hidden without JavaScript or without a key):
 - No answer after 10 seconds: `This is taking too long, so I can't tell if your message was sent. Everything you typed is still here. Try again, or email me instead.` The last words are the email link
 
 Links: `Email Morgan`, `GitHub`, `LinkedIn`, `Download CV`
+
+## Every page
+
+- Button in the footer: `Turn motion on` / `Turn motion off`
 
 ## Page details
 

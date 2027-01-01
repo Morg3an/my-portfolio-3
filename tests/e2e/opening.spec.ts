@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { home, site } from '../../src/content/site';
+import { home, motionButton, site } from '../../src/content/site';
 
 // A first visit, unlike in the other tests.
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -48,6 +48,21 @@ test('stands still with reduced motion', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('button', { name: headlight })).toBeVisible();
   expect(await opening(page).evaluate((dialog) => dialog.getAnimations({ subtree: true }).length)).toBe(0);
+});
+
+test('plays from the start when motion is turned on', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, reducedMotion: 'reduce', viewport: { width: 320, height: 640 } });
+  await page.goto('/');
+  const buttons = opening(page).getByRole('button', { name: motionButton.on }).or(page.getByRole('switch')).or(page.getByRole('button', { name: skip }));
+  await expect(buttons).toHaveCount(3);
+  for (const button of await buttons.all()) await expect(button).toBeInViewport({ ratio: 1 });
+
+  await opening(page).getByRole('button', { name: motionButton.on }).press('Enter');
+  await expect(page.getByRole('button', { name: headlight })).toBeFocused();
+  await expect(buttons).toHaveCount(2);
+  const oldest = () => opening(page).evaluate((element) => Math.max(...element.getAnimations({ subtree: true }).map(({ currentTime }) => Number(currentTime))));
+  expect(await oldest()).toBeLessThan(3000);
+  await page.close();
 });
 
 test('plays once, and again when asked', async ({ page }) => {

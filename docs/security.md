@@ -18,7 +18,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 ## Privacy
 
 - No analytics, cookies or trackers, so there is no banner.
-- Saved in the visitor's browser: the theme choice and whether they have seen the opening. Nothing else.
+- Saved in the visitor's browser: the theme choice, the motion choice and whether they have seen the opening. Nothing else.
 - **No phone number and no referee details, ever.** Version 2 published both, and they stayed in its git history. A test searches `src/`, `docs/`, `README.md` and the CV's text for anything shaped like a Kenyan phone number, and checks that the CV's referee line says only `Referees available on request`. Never write a referee's name in the test itself: this repo is public.
 - The email address is public on purpose.
 

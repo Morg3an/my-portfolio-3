@@ -6,7 +6,8 @@ import { address } from '@/content/address';
 import { site } from '@/content/site';
 import { anybody, atkinson } from '@/ui/fonts/fonts';
 import { Menu } from '@/ui/menu';
-import { footer, header, link, main, name, skip } from '@/ui/shell.css';
+import { MotionButton } from '@/ui/motion-button';
+import { footer, header, link, main, motionButton, name, skip } from '@/ui/shell.css';
 import { ThemeScript } from '@/ui/theme-script';
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // The script changes data-theme before React starts, so the two may differ here.
+    // The script sets attributes here before React starts, so the two may differ here.
     <html lang="en-GB" className={`${anybody.variable} ${atkinson.variable}`} suppressHydrationWarning>
       <head>
         <ThemeScript />
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <a href={site.github} className={link}>GitHub</a>
           <a href={site.linkedin} className={link}>LinkedIn</a>
           <a href={`mailto:${site.email}`} className={link}>Email Morgan</a>
+          <MotionButton className={motionButton} />
         </footer>
       </body>
     </html>

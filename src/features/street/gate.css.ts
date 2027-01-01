@@ -1,7 +1,7 @@
 import { createVar, style, styleVariants } from '@vanilla-extract/css';
 import { GATES, WHITE } from '@/ui/palette';
 import { sign as lettering } from '@/ui/shared.css';
-import { still } from '@/ui/motion';
+import { motion } from '@/ui/motion';
 import { colour } from '@/ui/tokens.css';
 import { px, soil } from '@/ui/scale';
 
@@ -14,13 +14,11 @@ const wait = createVar();
 /** Set by welcome.tsx, when the visitor reaches the contact section. */
 const welcome = ':root[data-theme="night"] [data-welcome]';
 
-const cracked = {
-  vars: { [angle]: '24deg', [shade]: '0.13' },
-  // Nothing swings. The light shows between the closed leaves instead.
-  '@media': { [still]: { vars: { [angle]: '0deg', [shade]: '0', [seam]: '1' } } },
-};
+const cracked = { vars: { [angle]: '24deg', [shade]: '0.13' } };
+/** Nothing swings. The light shows between the closed leaves instead. */
+const lit = { vars: { [angle]: '0deg', [shade]: '0', [seam]: '1' } };
 
-export const gate = style({
+export const gate = style([{
   vars: { [angle]: '0deg', [shade]: '0', [seam]: '0', [time]: '200ms', [wait]: '0s' },
   position: 'relative',
   display: 'grid',
@@ -50,7 +48,6 @@ export const gate = style({
   selectors: {
     [`${welcome} &`]: {
       vars: { [angle]: '38deg', [shade]: '0.2', [time]: '1s' },
-      '@media': { [still]: { vars: { [angle]: '0deg', [shade]: '0', [seam]: '1' } } },
     },
     // One after another.
     ...Object.fromEntries([2, 3, 4, 5].map((nth) => [
@@ -59,7 +56,7 @@ export const gate = style({
     '&&&&&[data-open]': { vars: { [angle]: '112deg', [shade]: '0.3', [time]: '700ms', [wait]: '0s' } },
     ':root:not([data-theme="night"]) &::before': { display: 'none' },
   },
-});
+}, motion('off', lit, '&:is(:hover, :focus-visible)'), motion('off', lit, '&:is([data-theme="night"] [data-welcome] *)')]);
 
 const sign = style([
   lettering,
@@ -92,7 +89,7 @@ export const frame = style({
   },
 });
 
-const leaf = style({
+const leaf = style([{
   position: 'relative',
   height: px(384),
   transition: `transform ${time} ease-out ${wait}`,
@@ -105,7 +102,7 @@ const leaf = style({
     transition: `opacity ${time} ease-out ${wait}`,
   },
   selectors: { ':root[data-theme="night"] &': { filter: 'brightness(0.55)' } },
-});
+}, motion('off', { transition: 'none' })]);
 export const leftLeaf = style([leaf, { transformOrigin: 'left', transform: `rotateY(${angle})` }]);
 export const rightLeaf = style([leaf, { transformOrigin: 'right', transform: `rotateY(calc(${angle} * -1))` }]);
 

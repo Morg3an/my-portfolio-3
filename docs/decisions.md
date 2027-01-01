@@ -48,6 +48,7 @@ Who decided: **M** is Morgan. **P** was proposed while writing these docs and st
 | 40 | 2026-12-28 | The story row drifts by itself, and the wheel scrolls the page | Nobody should have to go through the row to get down the page | M |
 | 41 | 2026-12-28 | The slider is the browser's own scroll bar, in soil red | Dragging, touch and keys come with it, and it needs no code | M |
 | 42 | 2027-01-01 | The opening is saved as seen when it appears, not before | A slow first visit lost it for good | M |
+| 43 | 2027-01-01 | Visitors can turn motion on or off, and the site follows that before their own setting | Some computers have animations off without their owner knowing, and the site looked broken | M |
 
 ## Open
 

@@ -28,6 +28,8 @@ export const home = {
   },
 } as const;
 
+export const motionButton = { on: 'Turn motion on', off: 'Turn motion off' };
+
 export const contact = {
   heading: 'My door is open.',
   text: "Tell me what you're building, or what's keeping you up about it.",

@@ -65,7 +65,9 @@ Sizes: body 18 px, lead 22 px, headline `clamp(2.25rem, 5vw, 5.25rem)`, page tit
 
 Animate only `transform`, `translate` and `opacity`, apart from the counting number and the story row, which really scrolls. Nothing else on the site moves by itself: no fade-ins on scroll and no floating shapes.
 
-**Reduced motion:** no swinging, zooming or driving. States change at once. Gates still show that they are focused, with the outline and the light behind them.
+**The motion choice.** A button in the footer of every page says `Turn motion on` or `Turn motion off`. It works at once and is remembered. Until it is used, the site follows the visitor's own reduced motion setting, also when that changes.
+
+**With motion off:** no swinging, zooming or driving. States change at once. Gates still show that they are focused, with the outline and the light behind them.
 
 ## The opening
 
@@ -86,7 +88,7 @@ Rules:
 - The headlight is a real `<button>` at least 48 px wide, and gets focus when the opening starts. The page behind is `inert`.
 - The home page is always in the HTML. The opening lies over it, so search engines and people without JavaScript get the street.
 - It is skipped when someone arrives at any other page, follows a link with `#`, or has seen it before. If its files take longer than 4 seconds, the visitor gets the street, and the opening on the next visit.
-- With reduced motion: a still picture, the full text, the headlight glowing steadily, and an instant change on click.
+- With motion off: a still picture, the full text, the headlight glowing steadily, and an instant change on click. `Turn motion on` stands below the other buttons and plays the opening from the start.
 - **Never flash more than three times in any second.** Two soft pulses of the lamp and its glow are fine. The whole screen never flashes.
 - Sound is off until someone turns it on, on every visit.
 - It always ends in the morning, also at night and also with `Skip` or Escape. That is not saved as a choice, so a reload follows Nairobi time again.

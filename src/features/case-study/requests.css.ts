@@ -1,8 +1,8 @@
 import { createVar, keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { GATES, WHITE } from '@/ui/palette';
+import { motion } from '@/ui/motion';
 import { colour, space } from '@/ui/tokens.css';
 
-const moving = '(prefers-reduced-motion: no-preference)';
 /** Room for five columns: the senders, a lane, the gate, a lane, the player. Below this they stand in rows. */
 const across = '(min-width: 46rem)';
 
@@ -60,7 +60,7 @@ export const gate = style({
 // The gate opens when the first request reaches it, and is shut before the second one does.
 export const leaf = styleVariants({ left: 100, right: -100 }, (angle, transformOrigin) => {
   const open = keyframes({ '26%, 74%': { transform: `rotateY(${angle}deg)` } });
-  return { width: '100%', height: '100%', transformOrigin, '@media': { [moving]: { animation: `${open} 2.3s ${inOut} 1.8s` } } };
+  return [{ width: '100%', height: '100%', transformOrigin }, motion('on', { animation: `${open} 2.3s ${inOut} 1.8s` })];
 });
 
 /** How far the gate sends the second request back. */
@@ -116,11 +116,10 @@ const appear = keyframes({ from: { opacity: 0 } });
 
 const chipBase = style({ padding: '0.25rem 0.6rem', color: WHITE, fontWeight: 700, whiteSpace: 'nowrap' });
 export const chip = styleVariants({
-  withKey: [chipBase, { background: GATES['soloist-hub'].steel, '@media': { [moving]: { animation: `${through} 3s ${inOut} .6s backwards` } } }],
-  noKey: [chipBase, { background: GATES['censorship-monitor'].steel, '@media': { [moving]: { animation: `${refused} 1.7s ${inOut} 3.7s backwards` } } }],
+  withKey: [chipBase, { background: GATES['soloist-hub'].steel }, motion('on', { animation: `${through} 3s ${inOut} .6s backwards` })],
+  noKey: [chipBase, { background: GATES['censorship-monitor'].steel }, motion('on', { animation: `${refused} 1.7s ${inOut} 3.7s backwards` })],
 });
 
-export const turnedAway = style({
+export const turnedAway = style([{
   color: `light-dark(${GATES['censorship-monitor'].steel}, ${GATES['censorship-monitor'].ironwork})`,
-  '@media': { [moving]: { animation: `${appear} .3s 4.7s backwards` } },
-});
+}, motion('on', { animation: `${appear} .3s 4.7s backwards` })]);

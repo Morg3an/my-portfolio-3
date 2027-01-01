@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { home } from '@/content/site';
 import { Matatu } from '@/drawings/matatu';
-import { still } from '@/ui/motion';
+import { moves } from '@/ui/motion';
+import { MotionButton } from '@/ui/motion-button';
 import { hidden } from '@/ui/shared.css';
 import { hoot } from './hoot';
 import * as css from './scene.css';
@@ -52,7 +53,7 @@ export default function Scene(): ReactNode {
     // The change itself is in scene.css.ts.
     dataset.opening = 'leave';
     dataset.theme = 'day';
-    setTimeout(() => dialog.current?.close(), matchMedia(still).matches ? 0 : 480);
+    setTimeout(() => dialog.current?.close(), moves() ? 480 : 0);
   }
 
   function closed() {
@@ -99,6 +100,8 @@ export default function Scene(): ReactNode {
           <span className={css.second}>{opening.text[1]}</span>
         </p>
         <div className={css.buttons}>
+          {/* The animations start when it is pressed. The button goes, so the focus moves on. */}
+          <MotionButton className={css.motionButton} onChosen={() => headlight.current?.focus()} />
           <button
             type="button"
             role="switch"

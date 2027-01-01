@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { moves, onMotion } from '@/ui/motion';
 import { wide } from '@/ui/tokens.css';
 import { belt, pause } from './story.css';
 
@@ -28,7 +29,7 @@ export function Belt({ words, children }: { words: { pause: string; play: string
   useEffect(() => {
     const row = ref.current;
     if (!row || !playing) return;
-    const canMove = matchMedia(`${wide} and (prefers-reduced-motion: no-preference)`);
+    const isWide = matchMedia(wide);
     let inView = false;
     let frame = 0;
     let at = 0;
@@ -56,7 +57,7 @@ export function Belt({ words, children }: { words: { pause: string; play: string
     // No frames at all while there is nothing to move or nobody to see it.
     const update = () => {
       cancelAnimationFrame(frame);
-      if (!inView || !canMove.matches) return;
+      if (!inView || !isWide.matches || !moves()) return;
       at = row.scrollLeft;
       last = performance.now();
       restUntil = last + REST;
@@ -67,10 +68,12 @@ export function Belt({ words, children }: { words: { pause: string; play: string
       update();
     });
     observer.observe(row);
-    canMove.addEventListener('change', update);
+    isWide.addEventListener('change', update);
+    const forget = onMotion(update);
     return () => {
       observer.disconnect();
-      canMove.removeEventListener('change', update);
+      isWide.removeEventListener('change', update);
+      forget();
       cancelAnimationFrame(frame);
     };
   }, [playing]);

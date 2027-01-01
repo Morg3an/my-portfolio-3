@@ -1,6 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { doors, requests, torUsers } from '../../src/content/figures';
 import { projects } from '../../src/content/projects';
+import { motionButton } from '../../src/content/site';
 import { story } from '../../src/content/story';
 
 const times = (place: { times: number }) => `${place.times} ${torUsers.unit}`;
@@ -371,4 +372,38 @@ test('the story stands still with reduced motion, and is a column on a phone', a
   await expect(page.getByRole('button', { name: story.row.pause })).toBeHidden();
   await expect(page.getByAltText('Illustrated portrait of Morgan')).toBeVisible();
   expect(await framesInASecond()).toBeLessThan(5);
+});
+
+test('motion can be turned on with reduced motion, and off without it', async ({ page }) => {
+  const button = page.getByRole('contentinfo').getByRole('button');
+  const gate = page.getByRole('main').getByRole('link', { name: 'localdoor Released' });
+  const swing = () => gate.evaluate((element) => Math.max(...[...element.querySelectorAll('*')].map((part) => Math.abs(new DOMMatrix(getComputedStyle(part).transform).m13))));
+  const row = page.getByRole('region', { name: 'My story, in order' });
+  const scrolled = () => row.evaluate((element) => element.scrollLeft);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await gate.hover();
+  await page.waitForTimeout(400);
+  expect(await swing()).toBe(0);
+
+  await expect(button).toHaveAccessibleName(motionButton.on);
+  await button.press('Enter');
+  await expect(button).toHaveAccessibleName(motionButton.off);
+  await gate.hover();
+  await expect.poll(swing).toBeGreaterThan(0.1);
+  await page.goto('/story');
+  await expect.poll(scrolled, { timeout: 10_000 }).toBeGreaterThan(0);
+
+  // And the other way round.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await button.press('Enter');
+  await page.reload();
+  await expect(button).toHaveAccessibleName(motionButton.on);
+  await page.waitForTimeout(4000);
+  expect(await scrolled()).toBe(0);
+  await page.goto('/');
+  await gate.hover();
+  await page.waitForTimeout(400);
+  expect(await swing()).toBe(0);
 });

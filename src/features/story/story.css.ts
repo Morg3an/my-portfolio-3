@@ -35,7 +35,7 @@ export const pause = style([quietButton, {
   justifySelf: 'start',
   cursor: 'pointer',
   selectors: { '&&': { display: 'none' } },
-  '@media': { [`${wide} and (prefers-reduced-motion: no-preference) and (scripting: enabled)`]: { selectors: { '&&': { display: 'inline-flex' } } } },
+  '@media': { [wide]: { selectors: { ':root[data-motion="on"] &&': { display: 'inline-flex' } } } },
 }]);
 
 export const gate = style({

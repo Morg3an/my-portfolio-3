@@ -5,7 +5,9 @@ import { font, space } from '@/ui/tokens.css';
 export const NIGHT = '#2A3978';
 export const CREAM = '#FFF3D6';
 
-const narrow = 'screen and (max-width: 40rem)';
+export const narrow = 'screen and (max-width: 40rem)';
+/** For the motion button, between the other buttons and the words. */
+export const motionRoom = `calc(48px + ${space.xs})`;
 
 export const wordsRow = style({
   position: 'relative',
@@ -45,7 +47,7 @@ export const waiting = style([
         animation: `${gone} 0s 4s forwards`,
       },
     },
-    // The height of the two buttons.
-    '@media': { [narrow]: { '::after': { content: '', height: 48 } } },
+    // The height of the buttons.
+    '@media': { [narrow]: { '::after': { content: '', height: 48 }, selectors: { ':root[data-motion="off"] &::after': { marginBottom: motionRoom } } } },
   },
 ]);

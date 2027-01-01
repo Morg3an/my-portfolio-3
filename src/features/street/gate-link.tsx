@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { still } from '@/ui/motion';
+import { moves } from '@/ui/motion';
 import { gate } from './gate.css';
 
 /** The page is asked for here, and dissolves in while the view is still moving. */
@@ -75,7 +75,7 @@ export function GateLink({ href, children }: { href: string; children: ReactNode
     const link = ref.current;
     const street = link?.closest('[data-street]');
     link?.focus();
-    if (link && street && inside === href && !matchMedia(still).matches) walkOut(link, street);
+    if (link && street && inside === href && moves()) walkOut(link, street);
     inside = '';
     // Kept for Forward and Back again. After a reload or a click, the visitor's own place counts.
     const forget = () => { history.replaceState({ ...history.state, gate: undefined }, ''); };
@@ -102,7 +102,7 @@ export function GateLink({ href, children }: { href: string; children: ReactNode
           return;
         }
         history.replaceState({ ...history.state, gate: href }, '');
-        if (!link || !street || matchMedia(still).matches) return;
+        if (!link || !street || !moves()) return;
         event.preventDefault();
         walkIn(link, street);
         setTimeout(() => {

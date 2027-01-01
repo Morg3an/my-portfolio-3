@@ -74,14 +74,15 @@ interface Project {
 - The opening's code and pictures load only when it plays. Its first sentence is already in the page, so a first visitor never waits at an empty sky.
 - **The share picture**, `src/app/opengraph-image.png`, is a screenshot of the street by day, 1200 by 630. Take a new one when the street changes.
 
-## Theme and first visit
+## Theme, motion and first visit
 
-Both must be decided before the first paint, or the page flashes. One small inline script in the layout sets two attributes on `<html>`:
+All three must be decided before the first paint, or the page flashes. One small inline script in the layout sets three attributes on `<html>`:
 
 - `data-theme="day"` or `"night"`: a saved choice, or else the time in Nairobi (`Intl.DateTimeFormat` with `Africa/Nairobi`)
+- `data-motion="on"` or `"off"`: a saved choice, or else the visitor's own reduced motion setting. Styles ask through `motion()` and scripts through `moves()`, both in `src/ui/motion.ts`, and nothing else may ask the setting directly. Without JavaScript there is no attribute, and `motion()` falls back to the setting
 - `data-opening="play"`: only on `/`, with no `#`, when `opening-seen` is not saved. The opening saves it when it appears, so a visit that was too slow for it gets it next time
 
-`dangerouslySetInnerHTML` is allowed here and for the structured data in `src/app/person-data.tsx`, nowhere else. Both are built from our own files and never contain anything from outside, and the structured data has every `<` escaped. Every storage read is wrapped, because storage can be blocked. If it is, use Nairobi time and don't play the opening.
+`dangerouslySetInnerHTML` is allowed here and for the structured data in `src/app/person-data.tsx`, nowhere else. Both are built from our own files and never contain anything from outside, and the structured data has every `<` escaped. Every storage read is wrapped, because storage can be blocked. If it is, use Nairobi time and the visitor's own motion setting, and don't play the opening.
 
 The deciding rules are pure functions with unit tests. The inline script calls the same logic.
 

@@ -25,9 +25,7 @@ globalStyle(`:root[data-opening="play"] body:has(${street})`, { visibility: 'hid
 
 // Leaving the opening: it fades out while the street settles from 90%.
 const settle = keyframes({ from: { transform: 'scale(0.9)' } });
-globalStyle(`:root[data-opening="leave"] ${street}`, {
-  '@media': { '(prefers-reduced-motion: no-preference)': { animation: `${settle} 240ms ease-out 240ms backwards` } },
-});
+globalStyle(`:root[data-opening="leave"][data-motion="on"] ${street}`, { animation: `${settle} 240ms ease-out 240ms backwards` });
 
 // The sky reaches up behind the menu.
 globalStyle(`body:has(${street})`, { background: colour.sky });

@@ -2,17 +2,18 @@ import { globalStyle, keyframes, style } from '@vanilla-extract/css';
 import { px } from '@/ui/scale';
 import { sign } from '@/ui/shared.css';
 import { space } from '@/ui/tokens.css';
-import { CREAM, NIGHT, wordsRow } from './words.css';
+import { CREAM, NIGHT, motionRoom, narrow, wordsRow } from './words.css';
 
 // Always the same early morning, so these colours don't follow the theme.
 const INK = '#14242B';
 
-const moving = '(prefers-reduced-motion: no-preference)';
-/** While it plays. Every style outside these two is the still picture that reduced motion shows. */
-const play = (animation: string) => ({ '@media': { [moving]: { animation } } });
-const leaving = ':root[data-opening="leave"] &';
+// It only comes with JavaScript, so the attribute is always there.
+const moving = ':root[data-motion="on"] &';
+/** While it plays. Every style outside these two is the still picture that shows when motion is off. */
+const play = (animation: string) => ({ selectors: { [moving]: { animation } } });
+const leaving = ':root[data-opening="leave"][data-motion="on"] &';
 const leave = (styles: { opacity?: number; transform?: string; transition: string }) => ({
-  '@media': { [moving]: { selectors: { [leaving]: styles } } },
+  selectors: { [leaving]: styles },
 });
 
 const appear = keyframes({ from: { opacity: 0, visibility: 'hidden' } });
@@ -114,7 +115,7 @@ const blink = keyframes({
 });
 const glow = style([
   { position: 'absolute' },
-  { '@media': { [moving]: { opacity: 0.35, animation: `${blink} 1.3s linear 5.6s infinite` } } },
+  { selectors: { [moving]: { opacity: 0.35, animation: `${blink} 1.3s linear 5.6s infinite` } } },
 ]);
 export const halo = style([glow, {
   left: px(228),
@@ -165,7 +166,13 @@ export const hint = style([
 
 export const top = style([wordsRow, leave({ opacity: 0, transition: 'opacity 170ms linear' })]);
 export const second = style(play(`${appear} 500ms 2.5s backwards`));
-export const buttons = style({ display: 'flex', gap: space.xs, marginLeft: 'auto' });
+export const buttons = style({
+  position: 'relative',
+  display: 'flex',
+  gap: space.xs,
+  marginLeft: 'auto',
+  '@media': { [narrow]: { selectors: { ':root[data-motion="off"] &': { marginBottom: motionRoom } } } },
+});
 export const button = style({
   minHeight: 48,
   padding: `0 ${space.s}`,
@@ -176,3 +183,11 @@ export const button = style({
   cursor: 'pointer',
   selectors: { '&[aria-checked="true"]': { background: CREAM, color: INK } },
 });
+/** Gone once motion is on. It hangs below the others, so they and the words stay where they are. */
+export const motionButton = style([button, {
+  position: 'absolute',
+  top: `calc(100% + ${space.xs})`,
+  right: 0,
+  whiteSpace: 'nowrap',
+  selectors: { [moving]: { display: 'none' } },
+}]);

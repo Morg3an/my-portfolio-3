@@ -40,6 +40,16 @@ export const link = style({
   selectors: { '&[aria-current]': { textDecoration: 'underline', textDecorationThickness: '0.2em' } },
 });
 
+export const motionButton = style([link, {
+  padding: 0,
+  background: 'none',
+  color: 'inherit',
+  border: 0,
+  cursor: 'pointer',
+  // Without JavaScript nothing sets it, and the button could not do anything.
+  selectors: { ':root:not([data-motion]) &': { display: 'none' } },
+}]);
+
 export const name = style([link, sign, { fontSize: size.body }]);
 
 export const menu = style({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: space.m });

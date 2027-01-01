@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { still } from './motion';
+import { moves } from './motion';
 import { hidden } from './shared.css';
 import { themeButton } from './shell.css';
 import { nairobiTime } from './theme';
@@ -13,7 +13,7 @@ function everySecond(tick: () => void) {
 
 function switchTheme() {
   // The browser fades from one picture of the page to the other. See global.css.ts.
-  if ('startViewTransition' in document && !matchMedia(still).matches) document.startViewTransition(change);
+  if ('startViewTransition' in document && moves()) document.startViewTransition(change);
   else change();
 }
 
