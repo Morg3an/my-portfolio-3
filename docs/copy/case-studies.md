@@ -89,7 +89,7 @@ In the figure: the title `Tor users on 29 October 2026, compared with the level 
 
 ## localdoor
 
-**Status:** Released, v0.1.0. **Built with:** Go. **Code:** https://github.com/Morg3an/localdoor
+**Status:** Released, v0.2.0. **Built with:** Go. **Code:** https://github.com/Morg3an/localdoor
 
 > One command that tells you which local apps a website could reach.
 
@@ -99,12 +99,13 @@ In the figure: the title `Tor users on 29 October 2026, compared with the level 
 - Settle the full spec before writing code: what it checks, what it sends and what it never does.
 - Only look, never attack. It sends a few harmless requests and changes nothing.
 - When it can't tell, it says "unclear". It never guesses "safe".
-- Explain the fix, not just the problem.
+- Explain each gap in plain words, with one fix if you wrote the app and another if you only run it.
 
 **What you can check**
 - [The spec](https://github.com/Morg3an/localdoor/blob/main/docs/spec.md)
-- [A signed first release](https://github.com/Morg3an/localdoor/releases), for Linux on x86_64 and arm64
-- 54 Go tests
+- [Signed releases](https://github.com/Morg3an/localdoor/releases), for Linux on x86_64 and arm64
+- `localdoor guide` walks you through the results, one gap at a time
+- 75 Go tests
 
 **Not solved.** It is not proof of safety. It tests the front page and five common WebSocket paths, so it can miss a gap elsewhere. It's Linux only.
 

@@ -24,7 +24,7 @@ The portfolio of Keath Morgan Mulweye, a full-stack developer in Nairobi. The ho
 | soloist-hub | Released, v1.1.0 | [soloist-hub](https://github.com/Morg3an/soloist-hub) |
 | Kenya censorship monitor | First findings published | [grpc-telemetry-monorepo](https://github.com/Morg3an/grpc-telemetry-monorepo) |
 | Isles of N | Being built | [isles-of-n](https://github.com/Morg3an/isles-of-n) |
-| localdoor | Released, v0.1.0 | [localdoor](https://github.com/Morg3an/localdoor) |
+| localdoor | Released, v0.2.0 | [localdoor](https://github.com/Morg3an/localdoor) |
 | Ticket exchange | Prototype | [high-throughput-ticket-exchange](https://github.com/Morg3an/high-throughput-ticket-exchange) |
 
 ## How it is made
