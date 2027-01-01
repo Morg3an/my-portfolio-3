@@ -79,7 +79,7 @@ interface Project {
 Both must be decided before the first paint, or the page flashes. One small inline script in the layout sets two attributes on `<html>`:
 
 - `data-theme="day"` or `"night"`: a saved choice, or else the time in Nairobi (`Intl.DateTimeFormat` with `Africa/Nairobi`)
-- `data-opening="play"`: only on `/`, with no `#`, when `opening-seen` is not saved
+- `data-opening="play"`: only on `/`, with no `#`, when `opening-seen` is not saved. The opening saves it when it appears, so a visit that was too slow for it gets it next time
 
 `dangerouslySetInnerHTML` is allowed here and for the structured data in `src/app/person-data.tsx`, nowhere else. Both are built from our own files and never contain anything from outside, and the structured data has every `<` escaped. Every storage read is wrapped, because storage can be blocked. If it is, use Nairobi time and don't play the opening.
 

@@ -85,7 +85,7 @@ Rules:
 - **It must never block anyone.** `Skip`, the Escape key and the headlight all lead to the street. The headlight works from the first second, before the matatu stops.
 - The headlight is a real `<button>` at least 48 px wide, and gets focus when the opening starts. The page behind is `inert`.
 - The home page is always in the HTML. The opening lies over it, so search engines and people without JavaScript get the street.
-- It is skipped when someone arrives at any other page, follows a link with `#`, or has seen it before.
+- It is skipped when someone arrives at any other page, follows a link with `#`, or has seen it before. If its files take longer than 4 seconds, the visitor gets the street, and the opening on the next visit.
 - With reduced motion: a still picture, the full text, the headlight glowing steadily, and an instant change on click.
 - **Never flash more than three times in any second.** Two soft pulses of the lamp and its glow are fine. The whole screen never flashes.
 - Sound is off until someone turns it on, on every visit.

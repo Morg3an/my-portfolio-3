@@ -8,10 +8,7 @@ const script = `{
   let saved = null;
   try {
     saved = localStorage.getItem('theme');
-    if ((${playsOpening})(location.pathname, location.hash, localStorage.getItem('opening-seen'))) {
-      localStorage.setItem('opening-seen', '1');
-      dataset.opening = 'play';
-    }
+    if ((${playsOpening})(location.pathname, location.hash, localStorage.getItem('opening-seen'))) dataset.opening = 'play';
   } catch {}
   dataset.theme = (${themeFor})((${nairobiTime})(new Date()), saved);
 }`;

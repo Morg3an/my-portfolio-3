@@ -62,6 +62,30 @@ test('plays once, and again when asked', async ({ page }) => {
   await onTheStreet(page);
 });
 
+test('a visit too slow for it gets it the next time, and then never again', async ({ page }) => {
+  const seen = () => page.evaluate(() => localStorage.getItem('opening-seen'));
+  // The page's own scripts, then the scene's: 5 seconds, and the street shows itself after 4.
+  await page.route('**/*.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    await route.continue();
+  });
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveAttribute('data-opening', { timeout: 15_000 });
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(opening(page)).toHaveCount(0);
+  expect(await seen()).toBeNull();
+
+  await page.unrouteAll({ behavior: 'wait' });
+  await page.reload();
+  await expect(opening(page)).toBeVisible();
+  expect(await seen()).toBe('1');
+
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('html')).not.toHaveAttribute('data-opening');
+  await expect(opening(page)).toHaveCount(0);
+});
+
 test('sound is off until it is asked for', async ({ page }) => {
   await page.goto('/');
   const sound = page.getByRole('switch', { name: soundOff });

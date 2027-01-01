@@ -25,6 +25,12 @@ export default function Scene(): ReactNode {
       return;
     }
     scene.showModal();
+    // Only now, so a visit that was too slow for it gets it next time.
+    try {
+      localStorage.setItem('opening-seen', '1');
+    } catch {
+      // Storage is full or blocked: it may play again next time.
+    }
     headlight.current?.focus();
     scrollTo({ top: 0, behavior: 'instant' });
     return () => {
